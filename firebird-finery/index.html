@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Firebird Finery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fruktur&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#ABC29E;--red:#A64A40;--cream:#F1E8D2;--ember:#FFB23E;--ink:#2E2A24;--band:16vh}
+  @supports (height:1svh){:root{--band:16svh}}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--navy)}
+  body{font-family:'Courier Prime',monospace;color:var(--ink)}
+  .display{font-family:Fruktur,serif;font-weight:400}
+
+  /* ---------- Fixed background scene (stays put while pages scroll over it) ---------- */
+  .scene{position:fixed;inset:0;z-index:0;background:var(--navy);overflow:hidden;pointer-events:none}
+  .scene .band{position:absolute;left:0;right:0;bottom:0;height:var(--band);background:var(--red)}
+  .scene .smoke{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--band))}
+  .scene .cig{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--band) - 28px);width:min(420px,92vw);height:auto}
+  .flames{display:none;position:absolute;top:0;height:100%;width:60px}
+  .flames.l{left:28px}
+  .flames.r{right:28px;transform:scaleX(-1)}
+  @media (min-width:1240px){.flames{display:block}}
+  /* Smoke motion */
+  .smoke .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite}
+  .smoke .s2{animation-duration:7s;animation-delay:-2s}
+  .smoke .s3{animation-duration:8s;animation-delay:-4s}
+  .smoke .s4{animation-duration:10s;animation-delay:-1s}
+  .smoke .s5{animation-duration:6.5s;animation-delay:-3s}
+  @keyframes sway{0%,100%{transform:translateX(0) skewX(0)}50%{transform:translateX(7px) skewX(-3deg)}}
+  .smoke .flow{stroke-dasharray:70 90;animation:rise 7s linear infinite}
+  .smoke .f2{stroke-dasharray:30 160;animation-duration:9s}
+  @keyframes rise{to{stroke-dashoffset:-320}}
+  .smoke .haze{animation:breathe 12s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.32;transform:translateY(0)}50%{opacity:.5;transform:translateY(-14px)}}
+  @media (prefers-reduced-motion:reduce){.smoke .sway,.smoke .flow,.smoke .haze{animation:none}}
+  /* Intro fire */
+  .fire-intro{display:none}
+  body.pre-ignite .title{opacity:0}
+  body.ignite .fire-intro{display:inline}
+  body.ignite .fire-text{animation:burn 3.4s ease-out forwards}
+  body.ignite .tongue{transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:lick 2.6s ease-out forwards}
+  body.ignite .title{animation:cool 3.4s ease-out forwards}
+  @keyframes burn{0%{opacity:0}12%{opacity:1}60%{opacity:1}100%{opacity:0}}
+  @keyframes lick{0%{opacity:0;transform:scaleY(.2)}14%{opacity:1;transform:scaleY(1.15)}28%{transform:scaleY(.85)}42%{transform:scaleY(1.3)}58%{opacity:1;transform:scaleY(.9)}100%{opacity:0;transform:translateY(-40px) scaleY(.3)}}
+  @keyframes cool{0%,50%{opacity:0;stroke:#FFB23E}75%{opacity:1;stroke:#FFD89A}100%{opacity:1;stroke:#F4F1EA}}
+  .title{transition:opacity .4s}
+  body:not(.on-home) .title{opacity:0}
+
+  /* ---------- Pages ---------- */
+  .page{display:none;position:relative;z-index:1}
+  .page.active{display:block}
+
+  /* Home */
+  #home{min-height:100vh;min-height:100svh}
+  #home.active{display:flex;flex-direction:column;align-items:center}
+  .btns{margin-top:38vh;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 16px}
+  @supports (height:1svh){.btns{margin-top:38svh}}
+  .btn{width:240px;text-align:center;padding:14px 24px;background:transparent;color:var(--red);border:2px solid var(--red);border-radius:999px;font-family:Fruktur,serif;font-size:28px;text-decoration:none}
+  .btn:hover{background:rgba(166,74,64,.12)}
+  .tag{position:absolute;bottom:calc(var(--band) / 2 - 8px);left:0;right:0;margin:0;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+
+  /* Inner pages: everything transparent so the scene shows through */
+  header{position:sticky;top:0;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(46,42,36,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  header a.logo{font-family:Fruktur,serif;font-size:30px;color:var(--red);text-decoration:none}
+  header nav{display:flex;flex-wrap:wrap;gap:22px;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
+  header nav a{color:var(--ink);text-decoration:none}
+  header nav a.on{color:var(--red)}
+  main{max-width:1120px;margin:0 auto;padding:48px 20px calc(var(--band) + 64px);display:flex;flex-direction:column;gap:36px}
+  h1{margin:0;font-size:clamp(48px,10vw,72px);color:var(--red)}
+  .lede{margin:8px 0 0;font-size:18px;line-height:1.5;max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+  .ph{background:transparent;border:2px dashed rgba(46,42,36,.7);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.1em}
+  .shot{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:2px solid rgba(46,42,36,.7);border-radius:6px}
+  details.year{border-bottom:2px solid var(--ink)}
+  details.year summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 0;min-height:48px}
+  details.year summary::-webkit-details-marker{display:none}
+  details.year summary .display{font-size:40px;color:var(--red)}
+  details.year .chev{font-size:34px;color:var(--red);transition:transform .25s}
+  details.year[open] .chev{transform:rotate(90deg)}
+  details.year .grid{padding:6px 0 28px}
+  details.year .empty-note{margin:0 0 24px;font-size:16px;font-style:italic}
+  .open-slides{display:block;width:100%;padding:0;border:0;background:none;position:relative}
+  .open-slides .count{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(46,42,36,.75);color:var(--cream);font-size:13px;font-weight:700}
+  .open-slides .count:empty{display:none}
+  .tile-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2px solid var(--cream);background:rgba(46,42,36,.55);color:var(--cream);font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+  .tile-nav:hover{background:rgba(46,42,36,.8)}
+  .tile-prev{left:10px}.tile-next{right:10px}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(30,27,23,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;color:var(--cream)}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:74vh;object-fit:contain;border-radius:6px}
+  .lb .lb-bar{display:flex;align-items:center;gap:18px;font-size:15px;letter-spacing:.08em}
+  .lb button{min-width:48px;min-height:48px;border:2px solid var(--cream);border-radius:999px;background:transparent;color:var(--cream);font-size:22px;cursor:pointer}
+  .lb .lb-close{position:absolute;top:16px;right:16px}
+  .lb .lb-name{font-family:Fruktur,serif;font-size:26px}
+  body.lb-lock{overflow:hidden}
+  .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px}
+  .bar{border-bottom:2px solid var(--ink);padding-bottom:10px}
+  .bar h2{margin:0;font-size:34px}
+  .accent{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:15px}
+  .notify{border:2px solid var(--ink);border-radius:12px;padding:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+  .notify h2{margin:0;font-size:30px}
+  input,select,textarea{min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:transparent;font-family:'Courier Prime',monospace;font-size:16px;color:var(--ink);width:100%}
+  input::placeholder,textarea::placeholder{color:rgba(46,42,36,.65)}
+  option{background:var(--navy);color:var(--ink)}
+  textarea{padding:14px;resize:vertical}
+  label{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .solid{min-height:52px;padding:0 32px;background:transparent;color:var(--red);border:2px solid var(--red);border-radius:999px;font-family:Fruktur,serif;font-size:22px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .solid:hover{background:rgba(46,42,36,.12)}
+  .sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+
+<!-- Fixed background: navy sky, red ground, cigarette, tall smoke, "Firebird" -->
+<div class="scene" aria-hidden="true">
+  <div class="band"></div>
+  <!-- Flame columns up the sides (computer screens only) -->
+  <svg class="flames l" width="60" height="100%">
+    <defs><pattern id="flameL" width="60" height="88" patternUnits="userSpaceOnUse"><path d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z M31 42 C 36 52, 39 60, 34 74 C 27 66, 24 56, 31 42 Z M47 30 C 56 36, 58 46, 52 56 C 52 46, 50 38, 47 30 Z" fill="#D4B26E" fill-rule="evenodd"/></pattern></defs>
+    <rect width="60" height="100%" fill="url(#flameL)"/>
+  </svg>
+  <svg class="flames r" width="60" height="100%">
+    <defs><pattern id="flameR" width="60" height="88" patternUnits="userSpaceOnUse"><path d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z M31 42 C 36 52, 39 60, 34 74 C 27 66, 24 56, 31 42 Z M47 30 C 56 36, 58 46, 52 56 C 52 46, 50 38, 47 30 Z" fill="#D4B26E" fill-rule="evenodd"/></pattern></defs>
+    <rect width="60" height="100%" fill="url(#flameR)"/>
+  </svg>
+  <svg class="smoke" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <filter id="smokefx" x="-20%" y="-10%" width="140%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="10"/>
+      </filter>
+      <filter id="smokehaze" x="-30%" y="-20%" width="160%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="3" seed="3"/>
+        <feDisplacementMap in="SourceGraphic" scale="28"/>
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+      <!-- Intro fire on "Firebird" -->
+      <filter id="firefx" x="-20%" y="-60%" width="140%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="2" seed="2" result="n">
+          <animate attributeName="baseFrequency" values="0.02 0.09;0.026 0.12;0.018 0.08;0.02 0.09" dur="0.9s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="5" result="g"/>
+        <feMerge><feMergeNode in="g"/><feMergeNode in="d"/></feMerge>
+      </filter>
+      <linearGradient id="firetext" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="45">
+        <stop offset="0" stop-color="#FFF1B8"/><stop offset="0.4" stop-color="#FFB23E"/>
+        <stop offset="0.8" stop-color="#E0582B"/><stop offset="1" stop-color="#A64A40"/>
+      </linearGradient>
+      <linearGradient id="firetongue" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#FFE7A0"/><stop offset="0.45" stop-color="#FFB23E"/>
+        <stop offset="0.85" stop-color="#E0582B"/><stop offset="1" stop-color="#A64A40" stop-opacity="0.6"/>
+      </linearGradient>
+    </defs>
+    <!-- soft haze behind the smoke, heavier toward the top -->
+    <g class="haze" filter="url(#smokehaze)" fill="none" stroke="#F4F1EA" stroke-linecap="round" opacity="0.4">
+      <path d="M310 590 S 240 500, 290 440 S 370 360, 320 300 S 260 230, 300 180" stroke-width="16"/>
+      <path d="M310 590 C 360 560, 400 520, 380 470 S 330 420, 380 380 S 450 330, 420 280" stroke-width="10"/>
+      <path d="M300 860 S 250 780, 300 730" stroke-width="6"/>
+    </g>
+    <!-- crisp smoke lines and the title -->
+    <g filter="url(#smokefx)" fill="none" stroke="#F4F1EA" stroke-linecap="round" stroke-linejoin="round">
+      <text class="title" x="300" y="150" text-anchor="middle" font-family="Fruktur, serif" font-size="130" textLength="540" lengthAdjust="spacingAndGlyphs" stroke-width="3">Firebird</text>
+      <path class="sway s1" d="M300 1000 C 270 950, 340 910, 310 860 S 250 780, 300 730 S 360 650, 310 590 S 240 500, 290 440 S 370 360, 320 300 S 260 230, 300 180" stroke-width="4"/>
+      <path class="flow f1" d="M302 1000 C 330 960, 270 920, 296 870 S 350 800, 300 750 S 250 690, 292 640" stroke-width="1.5" opacity="0.5"/>
+      <path class="sway s2" d="M310 590 C 360 560, 400 520, 380 470 S 330 420, 380 380 S 450 330, 420 280" stroke-width="3"/>
+      <path class="sway s3" d="M380 380 C 420 370, 432 340, 406 325 S 368 332, 378 352" stroke-width="2"/>
+      <path class="sway s5" d="M240 250 C 200 245, 162 222, 150 188" stroke-width="1.5" opacity="0.7"/>
+      <path class="sway s2" d="M470 215 C 510 205, 540 180, 545 150" stroke-width="1.2" opacity="0.6"/>
+      <path class="sway s5" d="M300 520 C 250 500, 238 470, 265 440" stroke-width="1.8" opacity="0.8"/>
+      <path class="sway s4" d="M215 335 C 175 330, 140 300, 132 265" stroke-width="1.2" opacity="0.6"/>
+      <path class="sway s2" d="M362 470 C 395 455, 410 430, 398 410" stroke-width="1.2" opacity="0.6"/>
+      <path class="flow f2" d="M300 1000 C 270 950, 340 910, 310 860 S 250 780, 300 730 S 360 650, 310 590 S 240 500, 290 440 S 370 360, 320 300 S 260 230, 300 180" stroke-width="6" opacity="0.35"/>
+    </g>
+    <!-- Intro: "Firebird" bursts into flame, then cools to off-white -->
+    <g class="fire-intro" filter="url(#firefx)" aria-hidden="true">
+      <text class="fire-text" x="300" y="150" text-anchor="middle" font-family="Fruktur, serif" font-size="130" textLength="540" lengthAdjust="spacingAndGlyphs" fill="url(#firetext)" stroke="#FFB23E" stroke-width="2">Firebird</text>
+      <g fill="url(#firetongue)">
+        <g transform="translate(27,62) scale(1.1)"><path class="tongue" style="animation-delay:0.00s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(87,70) scale(1.1)"><path class="tongue" style="animation-delay:0.07s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(147,62) scale(1.1)"><path class="tongue" style="animation-delay:0.14s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(202,70) scale(1.1)"><path class="tongue" style="animation-delay:0.21s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(257,62) scale(1.1)"><path class="tongue" style="animation-delay:0.28s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(312,70) scale(1.1)"><path class="tongue" style="animation-delay:0.35s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(367,62) scale(1.1)"><path class="tongue" style="animation-delay:0.42s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(422,70) scale(1.1)"><path class="tongue" style="animation-delay:0.04s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+        <g transform="translate(482,62) scale(1.1)"><path class="tongue" style="animation-delay:0.11s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
+      </g>
+    </g>
+  </svg>
+  <svg class="cig" viewBox="0 0 420 60">
+    <rect x="210" y="22" width="150" height="20" rx="3" fill="#F1E8D2"/>
+    <rect x="320" y="22" width="40" height="20" rx="3" fill="#D9A86A"/>
+    <rect x="200" y="22" width="12" height="20" rx="2" fill="#8E877A"/>
+    <circle cx="202" cy="32" r="5" fill="#FFB23E"/>
+    <g transform="rotate(-8 75 44)">
+      <rect x="40" y="36" width="70" height="16" rx="3" fill="#F1E8D2"/>
+      <rect x="36" y="36" width="10" height="16" rx="2" fill="#5A544A"/>
+    </g>
+  </svg>
+</div>
+
+<!-- HOME -->
+<section id="home" class="page">
+  <h1 class="sr">Firebird Finery</h1>
+  <nav class="btns" aria-label="Main">
+    <a class="btn" href="#drops">Drops</a>
+    <a class="btn" href="#gallery">Gallery</a>
+    <a class="btn" href="#custom">Custom Order</a>
+    <a class="btn" href="#about">About</a>
+  </nav>
+  <p class="tag">Firebird Finery · Handmade jewelry</p>
+</section>
+
+<!-- DROPS -->
+<section id="drops" class="page">
+  <header>
+    <a class="logo" href="#home">Firebird</a>
+    <nav aria-label="Main"><a href="#drops" class="on">Drops</a><a href="#gallery">Gallery</a><a href="#custom">Custom Order</a><a href="#about">About</a></nav>
+  </header>
+  <main>
+    <div><h1 class="display">Drops</h1><p class="lede">New collections, released in small batches. When they're gone, they're gone.</p></div>
+    <div style="border:2px solid var(--red);border-radius:12px;padding:48px 24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+      <span class="accent">Coming soon</span>
+      <h2 class="display" style="margin:0;font-size:clamp(36px,7vw,56px);color:var(--red)">First drop coming January 2027</h2>
+    </div>
+    <div class="notify">
+      <div><h2 class="display">Next drop</h2><p style="margin:6px 0 0">Get a heads-up before it goes live.</p></div>
+      <form class="fs" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center" data-done="You're on the list. We'll email you before the drop.">
+        <input type="hidden" name="_subject" value="Firebird Finery: new drop sign-up">
+        <input type="hidden" name="form" value="Drop notification">
+        <label for="drop-email" class="sr">Email</label>
+        <input id="drop-email" name="email" type="email" required placeholder="you@email.com" style="width:240px">
+        <button class="solid" type="submit">Notify me</button>
+        <p class="fs-status" role="status" style="margin:0;width:100%;font-weight:700"></p>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="page">
+  <header>
+    <a class="logo" href="#home">Firebird</a>
+    <nav aria-label="Main"><a href="#drops">Drops</a><a href="#gallery" class="on">Gallery</a><a href="#custom">Custom Order</a><a href="#about">About</a></nav>
+  </header>
+  <main>
+    <div><h1 class="display">Gallery</h1><p class="lede">Past pieces and one-of-a-kind commissions.</p></div>
+    <details class="year" open>
+      <summary><span class="display">2024</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/chloride-1.jpg" alt="Chloride, Moonstone &amp; Sterling Silver" loading="lazy" style="object-position:50% 35%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/chloride-2.jpg" alt="Chloride, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Chloride</div><div class="accent">Moonstone &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/wickenburg-1.jpg" alt="Wickenburg, White Buffalo &amp; Sterling Silver" loading="lazy" style="object-position:50% 38%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/wickenburg-2.jpg" alt="Wickenburg, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Wickenburg</div><div class="accent">White Buffalo &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/jerome-1.jpg" alt="Jerome, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:47% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/jerome-2.jpg" alt="Jerome, photo 2"><img src="images/jerome-3.jpg" alt="Jerome, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Jerome</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/oatman-1.jpg" alt="Oatman, Rhodonite &amp; Sterling Silver" loading="lazy" style="object-position:50% 52%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/oatman-2.jpg" alt="Oatman, photo 2"><img src="images/oatman-3.jpg" alt="Oatman, photo 3"><img src="images/oatman-4.jpg" alt="Oatman, photo 4"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Oatman</div><div class="accent">Rhodonite &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/prescott-1.jpg" alt="Prescott, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 55%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/prescott-2.jpg" alt="Prescott, photo 2"><img src="images/prescott-3.jpg" alt="Prescott, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Prescott</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/vulture-1.jpg" alt="Vulture, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/vulture-2.jpg" alt="Vulture, photo 2"><img src="images/vulture-3.jpg" alt="Vulture, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Vulture</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <!-- GALLERY 2024 PIECES GO HERE -->
+      </div>
+      <p class="empty-note">Pieces coming soon.</p>
+    </details>
+    <details class="year">
+      <summary><span class="display">2025</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/page-1.jpg" alt="Page, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:45% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/page-2.jpg" alt="Page, photo 2"><img src="images/page-3.jpg" alt="Page, photo 3"><img src="images/page-4.jpg" alt="Page, photo 4"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Page</div><div class="accent">Turquoise &amp; Sterling Silver · 2025</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/parker-1.jpg" alt="Parker, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:49% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/parker-2.jpg" alt="Parker, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Parker</div><div class="accent">Turquoise &amp; Sterling Silver · 2025</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/winslow-1.jpg" alt="Winslow, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:51% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/winslow-2.jpg" alt="Winslow, photo 2"><img src="images/winslow-3.jpg" alt="Winslow, photo 3"><img src="images/winslow-4.jpg" alt="Winslow, photo 4"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Winslow</div><div class="accent">Turquoise &amp; Sterling Silver · 2025</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/crown-king-1.jpg" alt="Crown King, White Buffalo, Sterling Silver &amp; Copper" loading="lazy" style="object-position:45% 45%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/crown-king-2.jpg" alt="Crown King, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Crown King</div><div class="accent">White Buffalo, Sterling Silver &amp; Copper · 2025</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/lowell-1.jpg" alt="Lowell, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 62%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/lowell-2.jpg" alt="Lowell, photo 2"><img src="images/lowell-3.jpg" alt="Lowell, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Lowell</div><div class="accent">Turquoise &amp; Sterling Silver · 2025</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/goldfield-1.jpg" alt="Goldfield, Royston Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:55% 42%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/goldfield-2.jpg" alt="Goldfield, photo 2"><img src="images/goldfield-3.jpg" alt="Goldfield, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Goldfield</div><div class="accent">Royston Turquoise &amp; Sterling Silver · 2025</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/flagstaff-1.jpg" alt="Flagstaff, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 40%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/flagstaff-2.jpg" alt="Flagstaff, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Flagstaff</div><div class="accent">Turquoise &amp; Sterling Silver · 2025</div></figcaption></figure>
+      <!-- GALLERY 2025 PIECES GO HERE -->
+      </div>
+      <p class="empty-note">Pieces coming soon.</p>
+    </details>
+    <details class="year">
+      <summary><span class="display">2026</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/tombstone-1.jpg" alt="Tombstone, Dino Bone &amp; Sterling Silver" loading="lazy" style="object-position:57% 68%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/tombstone-2.jpg" alt="Tombstone, photo 2"><img src="images/tombstone-3.jpg" alt="Tombstone, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Tombstone</div><div class="accent">Dino Bone &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/bisbee-1.jpg" alt="Bisbee, Sterling Silver" loading="lazy" style="object-position:45% 52%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/bisbee-2.jpg" alt="Bisbee, photo 2"><img src="images/bisbee-3.jpg" alt="Bisbee, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Bisbee</div><div class="accent">Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/cleator-1.jpg" alt="Cleator, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:52% 42%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/cleator-2.jpg" alt="Cleator, photo 2"><img src="images/cleator-3.jpg" alt="Cleator, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Cleator</div><div class="accent">Turquoise &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/two-guns-1.jpg" alt="Two Guns, White Buffalo &amp; Sterling Silver" loading="lazy" style="object-position:48% 45%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/two-guns-2.jpg" alt="Two Guns, photo 2"><img src="images/two-guns-3.jpg" alt="Two Guns, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Two Guns</div><div class="accent">White Buffalo &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/ruby-1.jpg" alt="Ruby, Ruby &amp; Sterling Silver" loading="lazy" style="object-position:55% 58%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/ruby-2.jpg" alt="Ruby, photo 2"><img src="images/ruby-3.jpg" alt="Ruby, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Ruby</div><div class="accent">Ruby &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <!-- GALLERY 2026 PIECES GO HERE -->
+      </div>
+      <p class="empty-note">Pieces coming soon.</p>
+    </details>
+    <details class="year">
+      <summary><span class="display">2027</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <!-- GALLERY 2027 PIECES GO HERE -->
+      </div>
+      <div class="empty-note" style="font-style:normal;border:2px solid var(--red);border-radius:12px;padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <span class="accent">Coming soon</span>
+        <span class="display" style="font-size:clamp(30px,6vw,44px);color:var(--red)">New work in the fire</span>
+        <span style="font-size:17px;line-height:1.5;max-width:460px">The 2027 collection starts with our first drop in January.</span>
+        <a class="solid" href="#drops">Get notified</a>
+      </div>
+    </details>
+    <a class="solid" href="#custom" style="align-self:center">Want one of your own?</a>
+  </main>
+</section>
+
+<!-- CUSTOM ORDER -->
+<section id="custom" class="page">
+  <header>
+    <a class="logo" href="#home">Firebird</a>
+    <nav aria-label="Main"><a href="#drops">Drops</a><a href="#gallery">Gallery</a><a href="#custom" class="on">Custom Order</a><a href="#about">About</a></nav>
+  </header>
+  <main style="max-width:760px">
+    <div><h1 class="display">Custom Order</h1><p class="lede">Tell me what you're dreaming up. I'll get back to you with a sketch and a quote.</p></div>
+    <form class="fs" style="display:flex;flex-direction:column;gap:20px" data-done="Thank you! Your request is in. Ciarra will be in touch soon.">
+      <input type="hidden" name="_subject" value="Firebird Finery: new custom order request">
+      <input type="hidden" name="form" value="Custom order">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+        <div class="field"><label for="co-name">Name</label><input id="co-name" name="name" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="co-type">Type of piece</label>
+          <select id="co-type" name="piece_type"><option>Ring</option><option>Necklace</option><option>Earrings</option><option>Bracelet</option><option>Something else</option></select></div>
+        <div class="field"><label for="co-budget">Budget</label>
+          <select id="co-budget" name="budget"><option>$100</option><option>$200</option><option>$300</option></select></div>
+      </div>
+      <div class="field"><label for="co-idea">Your idea</label><textarea id="co-idea" name="idea" required rows="6" placeholder="Metals, stones, sizes, inspiration, deadline…"></textarea></div>
+      <button class="solid" type="submit" style="align-self:flex-start">Send request</button>
+      <p class="fs-status" role="status" style="margin:0;font-weight:700"></p>
+    </form>
+  </main>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <header>
+    <a class="logo" href="#home">Firebird</a>
+    <nav aria-label="Main"><a href="#drops">Drops</a><a href="#gallery">Gallery</a><a href="#custom">Custom Order</a><a href="#about" class="on">About</a></nav>
+  </header>
+  <main>
+    <h1 class="display">About Me</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+      <img class="shot" src="images/ciarra.jpg" alt="Ciarra, maker of Firebird Finery, wearing her turquoise rings" style="flex:1 1 300px;max-width:420px;width:auto;aspect-ratio:4/5;object-position:50% 30%">
+      <div style="flex:999 1 340px;display:flex;flex-direction:column;gap:24px">
+        <h2 class="display" style="margin:0;font-size:40px;color:var(--red)">Meet the Maker</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6">Hi, I&#8217;m Ciarra, maker of Firebird Finery. This all started as a hobby when I decided to change the dining room of my little apartment into a home studio. I&#8217;m a born and raised desert rat, from Phoenix, Arizona. My grandpa had a passion for Native American arts, history, and jewelry, and traded jewelry all over the West. That sparked my love for this beautiful and challenging craft.</p>
+        <p style="margin:0;font-size:18px;line-height:1.6">A few days of the week, I am a nurse in the ER or PACU, but my hobbies take up far more real estate in my mind and in my life. I am happiest outside; I hike, whitewater raft, dirt bike (poorly), and live for a side quest. I hope you enjoy seeing my passions translated into art, and thank you for being here.</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="accent">Follow along</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="solid" href="https://www.instagram.com/firebird.finery/" target="_blank" rel="noopener">Instagram</a>
+            <a class="solid" href="https://www.tiktok.com/@ciarra_skye" target="_blank" rel="noopener">TikTok</a>
+            <a class="solid" href="https://www.youtube.com/@firebirdcreative" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+
+<script>
+  // Hide the "coming soon" note in year sections that have pieces
+  document.querySelectorAll('details.year').forEach(function(d){
+    if(d.querySelector('.piece')) d.querySelector('.empty-note').hidden=true;
+  });
+
+  // Gallery: flip through each piece's photos right on the tile (arrows + swipe)
+  document.querySelectorAll('.piece').forEach(function(fig){
+    var tile=fig.querySelector('.open-slides'), img=tile.querySelector('.shot'), count=tile.querySelector('.count');
+    var photos=[{src:img.src,alt:img.alt}].concat([].slice.call(fig.querySelectorAll('.more-photos img')).map(function(x){return {src:x.src,alt:x.alt};}));
+    if(photos.length<2) return;
+    var i=0, name=fig.querySelector('.piece-name').textContent;
+    function draw(){ img.src=photos[i].src; img.alt=photos[i].alt; count.textContent=(i+1)+' / '+photos.length; }
+    function go(d){ i=(i+d+photos.length)%photos.length; draw(); }
+    [['prev','\u2039',-1],['next','\u203A',1]].forEach(function(a){
+      var b=document.createElement('button'); b.type='button'; b.className='tile-nav tile-'+a[0]; b.textContent=a[1];
+      b.setAttribute('aria-label',(a[2]<0?'Previous':'Next')+' photo of '+name);
+      b.addEventListener('click',function(){ go(a[2]); }); tile.appendChild(b);
+    });
+    var x0=null;
+    tile.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    tile.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0;
+      if(Math.abs(dx)>40) go(dx<0?1:-1); x0=null; });
+    draw();
+  });
+
+  // Formspree: send both forms to Ciarra's inbox without leaving the page
+  var FORMSPREE='https://formspree.io/f/xwlojpon';
+  document.querySelectorAll('form.fs').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=f.querySelector('button[type=submit]'), st=f.querySelector('.fs-status');
+      btn.disabled=true; st.style.color='var(--ink)'; st.textContent='Sending…';
+      fetch(FORMSPREE,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+        .then(function(r){
+          if(r.ok){ f.reset(); st.textContent=f.dataset.done; return; }
+          return r.json().catch(function(){return {};}).then(function(d){
+            st.style.color='var(--red)';
+            st.textContent=(d.errors&&d.errors.length)?d.errors.map(function(x){return x.message;}).join(', '):'Something went wrong. Please try again.';
+          });
+        })
+        .catch(function(){ st.style.color='var(--red)'; st.textContent='Could not send. Check your connection and try again.'; })
+        .finally(function(){ btn.disabled=false; });
+    });
+  });
+
+  var lit=false;
+  function ignite(){
+    if(lit) return; lit=true;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var b=document.body; b.classList.add('pre-ignite');
+    var go=function(){ if(b.classList.contains('ignite')) return;
+      b.classList.remove('pre-ignite'); b.classList.add('ignite');
+      setTimeout(function(){ b.classList.remove('ignite'); },3600); };
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); setTimeout(go,1500); } else go();
+  }
+
+  function show(){
+    var id=(location.hash||'#home').slice(1);
+    if(!document.getElementById(id)) id='home';
+    document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id===id)});
+    document.body.classList.toggle('on-home',id==='home');
+    if(id==='home') ignite();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+</script>
+</body>
+</html>
