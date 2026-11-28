@@ -147,6 +147,17 @@
   .flames .sf{transform-box:fill-box;transform-origin:50% 100%;animation:sflick 2.6s ease-in-out infinite}
   @keyframes sflick{0%,100%{transform:skewX(-3deg) scaleY(.98)}50%{transform:skewX(3deg) scaleY(1.03)}}
   @media (prefers-reduced-motion:reduce){.flames .sf{animation:none}}
+  /* ===== Motion budget: Home is alive, inner pages are calm ===== */
+  .scene .smoke{transition:opacity .6s}
+  body:not(.on-home) .scene .smoke{opacity:.4}
+  body:not(.on-home) .smoke .sway,body:not(.on-home) .smoke .flow,body:not(.on-home) .smoke .haze{animation-play-state:paused}
+  body:not(.on-home) .flames .sf{animation:none}
+  body:not(.on-home) .doodle{animation:none}
+  .doodle.inline,.ticket .doodle{pointer-events:auto;cursor:pointer}
+  body:not(.on-home) .doodle.inline:hover,body:not(.on-home) .ticket .doodle:hover,.doodle.wig{animation:wiggle .7s ease-in-out !important}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}85%{transform:rotate(3deg)}}
+  .ticker .track{animation-duration:64s !important}
+  .ticker:hover .track{animation-play-state:paused}
   .title{transition:opacity .4s}
   body:not(.on-home) .title{opacity:0}
 
@@ -495,6 +506,12 @@
     var target=new Date(2027,0,1,9,0,0);
     function tickCD(){ var s=Math.max(0,(target-new Date())/1000); D.textContent=Math.floor(s/86400); H.textContent=Math.floor(s%86400/3600); M.textContent=Math.floor(s%3600/60); }
     tickCD(); setInterval(tickCD,30000); })();
+
+  // tap a doodle for a little wiggle
+  document.querySelectorAll('.doodle.inline,.ticket .doodle').forEach(function(d){
+    d.addEventListener('click',function(){ d.classList.remove('wig'); void d.getBoundingClientRect(); d.classList.add('wig');
+      setTimeout(function(){ d.classList.remove('wig'); },750); });
+  });
 
   // Hide the "coming soon" note in year sections that have pieces
   document.querySelectorAll('details.year').forEach(function(d){
