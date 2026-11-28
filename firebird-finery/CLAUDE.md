@@ -41,6 +41,9 @@ Single page; "pages" are `<section class="page">` shown by URL hash: `#home`, `#
 ## Motion budget
 Home is alive; inner pages are calm. On Home: smoke, bobbing doodles, intro fire. Off Home (`body:not(.on-home)`): smoke fades to 40% and pauses, side flames and doodles hold still (doodles wiggle on hover/tap), ticker runs at half speed and pauses on hover. Triggered motion (buttons, card hover, stamp, ash flick) is fine everywhere. Don't add new always-on motion to inner pages.
 
+## Brand mark
+Ciarra's own Firebird Finery logo (firebird with flame wings, turquoise body). Files in `images/`: `firebird-mark.png` (bird only, transparent), `firebird-logo.png` (bird + "Firebird Finery · Phoenix, Arizona"), `favicon.png`, `apple-touch-icon.png`. Used in the header next to the wordmark, on Home (bobbing, replaces the old drawn firebird doodle), next to the Gallery title, and as a sign-off on About. Prefer her mark over any drawn firebird.
+
 ## Forms
 Both forms POST via fetch to Formspree `https://formspree.io/f/xwlojpon` (Ajax, JSON accept header), show inline success/error text. Hidden `_subject` fields distinguish "custom order request" vs "drop sign-up".
 
