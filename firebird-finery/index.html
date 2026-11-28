@@ -96,6 +96,18 @@
   .back .b-fact.soon{opacity:.6;font-style:italic}
   .back .b-back{font-size:11px;letter-spacing:.1em;color:var(--red);margin-top:2px}
   @media (prefers-reduced-motion:reduce){.flip{transition:none}}
+  /* doodles across pages */
+  .d-spark2{width:42px;left:8%;top:68%;animation-duration:8s;animation-delay:-4s}
+  @media (min-width:900px){.d-spark2{width:52px;left:26%;top:74%}}
+  .card-doodle{position:absolute !important;width:44px;right:14px;top:-22px;opacity:.75;animation:none;pointer-events:auto;cursor:pointer;z-index:2}
+  .raffle{position:relative}
+  .doodle-foot{display:flex;justify-content:center;align-items:flex-end;gap:26px;margin:10px auto 0;opacity:.7}
+  .doodle-foot .doodle{position:static !important;animation:none;width:46px;pointer-events:auto;cursor:pointer}
+  .doodle-foot .df-s{width:36px}
+  .flip-hint{width:30px;height:30px;padding:0 !important;display:flex;align-items:center;justify-content:center;font-size:17px !important;font-family:'Courier Prime',monospace !important}
+  .ticker.stopped .track{animation-play-state:paused !important}
+  html,body{overflow-x:hidden}
+  @supports (overflow:clip){html,body{overflow-x:clip}}
   /* ===== MOCKUP: personality layer ===== */
   .scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
@@ -418,6 +430,7 @@
   <h1 class="sr">Firebird Finery</h1>
   <div class="hero">
   <svg class="doodle d-shoe" viewBox="-6 -4 72 72" aria-hidden="true" style="stroke:none"><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#2E2A24" stroke-width="17" stroke-linecap="round"/><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#D8D2C4" stroke-width="10.5" stroke-linecap="round"/><path d="M12 22 C8 36 12 50 26 54" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="11" cy="24" r="1.8" fill="#2E2A24"/><circle cx="10" cy="38" r="1.8" fill="#2E2A24"/><circle cx="16" cy="50" r="1.8" fill="#2E2A24"/><circle cx="44" cy="50" r="1.8" fill="#2E2A24"/><circle cx="50" cy="38" r="1.8" fill="#2E2A24"/><circle cx="49" cy="24" r="1.8" fill="#2E2A24"/><path d="M30 9 Q31.62 16.38 39 18 Q31.62 19.62 30 27 Q28.38 19.62 21 18 Q28.38 16.38 30 9 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M58 -5 Q58.9 -0.8999999999999999 63 0 Q58.9 0.8999999999999999 58 5 Q57.1 0.8999999999999999 53 0 Q57.1 -0.8999999999999999 58 -5 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg>
+  <svg class="doodle d-spark2" viewBox="0 0 60 50" aria-hidden="true" style="stroke:none"><path d="M14 6 Q15.8 14.2 24 16 Q15.8 17.8 14 26 Q12.2 17.8 4 16 Q12.2 14.2 14 6 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M42 23 Q43.26 28.74 49 30 Q43.26 31.26 42 37 Q40.74 31.26 35 30 Q40.74 28.74 42 23 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M22 37 Q22.9 41.1 27 42 Q22.9 42.9 22 47 Q21.1 42.9 17 42 Q21.1 41.1 22 37 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg>
   <svg class="doodle d-snake" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#2E2A24;stroke-width:9"/><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#C24B27;stroke-width:4.5"/><ellipse cx="30" cy="5" rx="7" ry="6" style="fill:#C24B27;stroke:#2E2A24;stroke-width:2.5"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8" style="stroke:#2E2A24;stroke-width:3"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3" style="stroke:#F0D79A;stroke-width:2"/></svg>
   <nav class="btns" aria-label="Main">
     <a class="btn" href="#drops">Drops</a>
@@ -463,7 +476,7 @@
       </div>
       <svg class="doodle d-snake2" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#2E2A24;stroke-width:9"/><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#C24B27;stroke-width:4.5"/><ellipse cx="30" cy="5" rx="7" ry="6" style="fill:#C24B27;stroke:#2E2A24;stroke-width:2.5"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8" style="stroke:#2E2A24;stroke-width:3"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3" style="stroke:#F0D79A;stroke-width:2"/></svg>
     </div>
-    <div class="workorder raffle">
+    <div class="workorder raffle"><svg class="doodle card-doodle cd-shoe" viewBox="-6 -4 72 72" aria-hidden="true" style="stroke:none"><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#2E2A24" stroke-width="17" stroke-linecap="round"/><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#D8D2C4" stroke-width="10.5" stroke-linecap="round"/><path d="M12 22 C8 36 12 50 26 54" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="11" cy="24" r="1.8" fill="#2E2A24"/><circle cx="10" cy="38" r="1.8" fill="#2E2A24"/><circle cx="16" cy="50" r="1.8" fill="#2E2A24"/><circle cx="44" cy="50" r="1.8" fill="#2E2A24"/><circle cx="50" cy="38" r="1.8" fill="#2E2A24"/><circle cx="49" cy="24" r="1.8" fill="#2E2A24"/><path d="M30 9 Q31.62 16.38 39 18 Q31.62 19.62 30 27 Q28.38 19.62 21 18 Q28.38 16.38 30 9 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M58 -5 Q58.9 -0.8999999999999999 63 0 Q58.9 0.8999999999999999 58 5 Q57.1 0.8999999999999999 53 0 Q57.1 -0.8999999999999999 58 -5 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg>
       <div class="wo-head"><span>&#9733; LUCKY DRAW</span><span>Free to enter</span></div>
       <h2 class="display" style="margin:0;font-size:clamp(30px,6vw,40px);color:var(--red)">Enter the giveaway</h2>
       <p style="margin:8px 0 18px;font-size:16px;line-height:1.55">One lucky name wins <strong>50% off one ring</strong> from the first drop. Drop your name and email to enter. You'll also get first word on the drop and new work.</p>
@@ -544,6 +557,7 @@
       <p class="empty-note">Pieces coming soon.</p>
     </details>
     <a class="solid" href="#custom" style="align-self:center">Want one of your own?</a>
+      <div class="doodle-foot" aria-hidden="true"><svg class="doodle df df-s" viewBox="0 0 60 50" aria-hidden="true" style="stroke:none"><path d="M14 6 Q15.8 14.2 24 16 Q15.8 17.8 14 26 Q12.2 17.8 4 16 Q12.2 14.2 14 6 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M42 23 Q43.26 28.74 49 30 Q43.26 31.26 42 37 Q40.74 31.26 35 30 Q40.74 28.74 42 23 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M22 37 Q22.9 41.1 27 42 Q22.9 42.9 22 47 Q21.1 42.9 17 42 Q21.1 41.1 22 37 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg><svg class="doodle df" viewBox="8 10 44 66" aria-hidden="true" style="stroke:none"><g stroke="#2E2A24" stroke-width="2.5" stroke-linejoin="round"><path d="M30 46 Q30 60 26 72" fill="none" stroke-linecap="round"/><path d="M28 58 q-14 0 -18 -9 q12 -3 18 6 Z" fill="#1F4E4F"/><path d="M29 64 q12 -1 16 -10 q-11 -2 -16 7 Z" fill="#1F4E4F"/><circle cx="30" cy="30" r="16" fill="#C24B27"/><path d="M23 31 a7 7 0 1 1 7 7 a11 11 0 1 1 -12 -12" fill="none"/></g></svg><svg class="doodle df df-s" viewBox="0 0 60 50" aria-hidden="true" style="stroke:none"><path d="M14 6 Q15.8 14.2 24 16 Q15.8 17.8 14 26 Q12.2 17.8 4 16 Q12.2 14.2 14 6 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M42 23 Q43.26 28.74 49 30 Q43.26 31.26 42 37 Q40.74 31.26 35 30 Q40.74 28.74 42 23 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M22 37 Q22.9 41.1 27 42 Q22.9 42.9 22 47 Q21.1 42.9 17 42 Q21.1 41.1 22 37 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg></div>
   </main>
 </section>
 
@@ -572,6 +586,7 @@
       <p class="fs-status" role="status" style="margin:0;font-weight:700"></p>
     </form>
     <div class="stamp" aria-hidden="true">RECEIVED</div></div>
+      <div class="doodle-foot" aria-hidden="true"><svg class="doodle df df-s" viewBox="0 0 60 50" aria-hidden="true" style="stroke:none"><path d="M14 6 Q15.8 14.2 24 16 Q15.8 17.8 14 26 Q12.2 17.8 4 16 Q12.2 14.2 14 6 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M42 23 Q43.26 28.74 49 30 Q43.26 31.26 42 37 Q40.74 31.26 35 30 Q40.74 28.74 42 23 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M22 37 Q22.9 41.1 27 42 Q22.9 42.9 22 47 Q21.1 42.9 17 42 Q21.1 41.1 22 37 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg><svg class="doodle df" viewBox="-6 -4 72 72" aria-hidden="true" style="stroke:none"><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#2E2A24" stroke-width="17" stroke-linecap="round"/><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#D8D2C4" stroke-width="10.5" stroke-linecap="round"/><path d="M12 22 C8 36 12 50 26 54" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="11" cy="24" r="1.8" fill="#2E2A24"/><circle cx="10" cy="38" r="1.8" fill="#2E2A24"/><circle cx="16" cy="50" r="1.8" fill="#2E2A24"/><circle cx="44" cy="50" r="1.8" fill="#2E2A24"/><circle cx="50" cy="38" r="1.8" fill="#2E2A24"/><circle cx="49" cy="24" r="1.8" fill="#2E2A24"/><path d="M30 9 Q31.62 16.38 39 18 Q31.62 19.62 30 27 Q28.38 19.62 21 18 Q28.38 16.38 30 9 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M58 -5 Q58.9 -0.8999999999999999 63 0 Q58.9 0.8999999999999999 58 5 Q57.1 0.8999999999999999 53 0 Q57.1 -0.8999999999999999 58 -5 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg></div>
   </main>
 </section>
 
@@ -600,6 +615,7 @@
         <img class="about-logo" src="images/firebird-logo.png" alt="Firebird Finery, Phoenix, Arizona">
       </div>
     </div>
+      <div class="doodle-foot" aria-hidden="true"><svg class="doodle df df-s" viewBox="0 -2 60 90" aria-hidden="true" style="stroke:none"><path d="M30 78 V14" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 50 C14 50 14 46 14 30" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 40 C46 40 46 36 46 22" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 78 V14" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 50 C14 50 14 46 14 30" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 40 C46 40 46 36 46 22" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 18 V72 M14 34 V44 M46 26 V34" stroke="#ABC29E" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="8" r="5" fill="#C24B27" stroke="#2E2A24" stroke-width="2"/><path d="M8 80 Q30 76 52 80" stroke="#2E2A24" stroke-width="3" stroke-linecap="round" fill="none"/></svg><svg class="doodle df" viewBox="8 10 44 66" aria-hidden="true" style="stroke:none"><g stroke="#2E2A24" stroke-width="2.5" stroke-linejoin="round"><path d="M30 46 Q30 60 26 72" fill="none" stroke-linecap="round"/><path d="M28 58 q-14 0 -18 -9 q12 -3 18 6 Z" fill="#1F4E4F"/><path d="M29 64 q12 -1 16 -10 q-11 -2 -16 7 Z" fill="#1F4E4F"/><circle cx="30" cy="30" r="16" fill="#C24B27"/><path d="M23 31 a7 7 0 1 1 7 7 a11 11 0 1 1 -12 -12" fill="none"/></g></svg><svg class="doodle df df-s" viewBox="0 0 64 84" aria-hidden="true" style="stroke:none"><path d="M42 80 C24.0 73.8 25.5 49.0 39.0 39.1 C45.6 32.9 39.0 24.2 31.5 18.0 C57.0 21.1 64.5 41.6 57.0 54.0 C61.8 57.7 63.6 67.6 60.0 73.8 C58.5 78.1 49.5 80.0 42 80 Z" fill="#DD8632" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 80 C2.4 72.2 4.2 41.0 20.4 28.5 C28.3 20.7 20.4 9.8 11.4 2.0 C42.0 5.9 51.0 31.6 42.0 47.2 C47.8 51.9 49.9 64.4 45.6 72.2 C43.8 77.7 33.0 80.0 24 80 Z" fill="#C24B27" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 78 C14.4 74.2 15.2 59.0 22.4 52.9 C25.9 49.1 22.4 43.8 18.4 40.0 C32.0 41.9 36.0 54.4 32.0 62.0 C34.6 64.3 35.5 70.4 33.6 74.2 C32.8 76.9 28.0 78.0 24 78 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
   </main>
 </section>
 
@@ -619,7 +635,7 @@
     tickCD(); setInterval(tickCD,30000); })();
 
   // tap a doodle for a little wiggle
-  document.querySelectorAll('.doodle.inline,.ticket .doodle,.pg-doodle').forEach(function(d){
+  document.querySelectorAll('.doodle.inline,.ticket .doodle,.pg-doodle,.card-doodle,.doodle-foot .doodle').forEach(function(d){
     d.addEventListener('click',function(){ d.classList.remove('wig'); void d.getBoundingClientRect(); d.classList.add('wig');
       setTimeout(function(){ d.classList.remove('wig'); },750); });
   });
@@ -671,7 +687,7 @@
     var front=document.createElement('div'); front.className='front';
     while(fig.firstChild) front.appendChild(fig.firstChild);
     flip.appendChild(front); fig.appendChild(flip);
-    var hint=document.createElement('span'); hint.className='flip-hint'; hint.textContent='\u21BB map'; front.querySelector('.open-slides').appendChild(hint);
+    var hint=document.createElement('span'); hint.className='flip-hint'; hint.textContent='\u21BB'; hint.setAttribute('aria-label','Flip for map'); front.querySelector('.open-slides').appendChild(hint);
     var p=pj(t[1],t[0]), fact=FACTS[name];
     var back=document.createElement('div'); back.className='back'; back.setAttribute('aria-hidden','true');
     back.innerHTML='<svg class="az" viewBox="0 0 208 248" aria-hidden="true">'+
@@ -692,6 +708,8 @@
     });
   });
 
+  // ticker scrolls for 10 seconds, then rests
+  setTimeout(function(){ var t=document.querySelector('.ticker'); if(t) t.classList.add('stopped'); },10000);
   // Formspree: send both forms to Ciarra's inbox without leaving the page
   var FORMSPREE='https://formspree.io/f/xwlojpon';
   document.querySelectorAll('form.fs').forEach(function(f){
