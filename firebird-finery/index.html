@@ -166,6 +166,9 @@
   .gal-mark{height:58px;width:auto}
   .about-logo{width:min(300px,80%);height:auto;margin-top:12px;align-self:flex-start}
   body:not(.on-home) .d-bird.mark{animation:none}
+  .raffle{margin-top:8px}
+  .raffle .fine{margin:16px 0 0;font-size:12.5px;line-height:1.5;opacity:.8}
+  .raffle .stamp{top:auto;bottom:70px}
   .title{transition:opacity .4s}
   body:not(.on-home) .title{opacity:0}
 
@@ -368,16 +371,23 @@
       </div>
       <svg class="doodle d-snake2" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134"/><ellipse cx="30" cy="5" rx="7" ry="6"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3"/></svg>
     </div>
-    <div class="notify">
-      <div><h2 class="display">Next drop</h2><p style="margin:6px 0 0">Get a heads-up before it goes live.</p></div>
-      <form class="fs" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center" data-done="You're on the list. We'll email you before the drop.">
-        <input type="hidden" name="_subject" value="Firebird Finery: new drop sign-up">
-        <input type="hidden" name="form" value="Drop notification">
-        <label for="drop-email" class="sr">Email</label>
-        <input id="drop-email" name="email" type="email" required placeholder="you@email.com" style="width:240px">
-        <button class="solid" type="submit">Notify me</button>
-        <p class="fs-status" role="status" style="margin:0;width:100%;font-weight:700"></p>
+    <div class="workorder raffle">
+      <div class="wo-head"><span>&#9733; LUCKY DRAW</span><span>Free to enter</span></div>
+      <h2 class="display" style="margin:0;font-size:clamp(30px,6vw,40px);color:var(--red)">Enter the giveaway</h2>
+      <p style="margin:8px 0 18px;font-size:16px;line-height:1.55">One lucky name wins <strong>50% off one ring</strong> from the first drop. Drop your name and email to enter. You'll also get first word on the drop and new work.</p>
+      <form class="fs" style="display:flex;flex-direction:column;gap:14px" data-done="You're in. Good luck, and watch your inbox.">
+        <input type="hidden" name="_subject" value="Firebird Finery: giveaway entry + mailing list">
+        <input type="hidden" name="form" value="Giveaway entry">
+        <input type="hidden" name="mailing_list" value="yes">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+          <div class="field"><label for="gw-name">Name</label><input id="gw-name" name="name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="gw-email">Email</label><input id="gw-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com"></div>
+        </div>
+        <button class="solid" type="submit" style="align-self:flex-start">Enter the draw</button>
+        <p class="fs-status" role="status" style="margin:0;font-weight:700"></p>
       </form>
+      <p class="fine">No purchase necessary. One entry per person. Entering adds you to the Firebird Finery mailing list; unsubscribe anytime. Winner drawn at the first drop and contacted by email. Prize is 50% off one ring of the winner&#8217;s choice from the first drop.</p>
+      <div class="stamp" aria-hidden="true">ENTERED</div>
     </div>
   </main>
 </section>

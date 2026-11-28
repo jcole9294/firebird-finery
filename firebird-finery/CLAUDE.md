@@ -32,7 +32,7 @@ Single page; "pages" are `<section class="page">` shown by URL hash: `#home`, `#
 - **Match-strike buttons:** `.btn`/`.solid` fill red with a tiny flickering flame on hover/tap (`.lit` on touch).
 - **Doodles:** original red line art (firebird, rattlesnake, hand-with-eye) as inline SVG `.doodle`, gently swaying.
 - **Gallery:** each piece is a numbered flash card ("No. 01"…, numbered in page order); years ordered 2027 → 2024, 2026 open by default.
-- **Drops:** "ADMIT ONE" lucky ticket with countdown to Jan 1 2027 (`#cd-d/h/m`).
+- **Drops:** "ADMIT ONE" lucky ticket with countdown to Jan 1 2027 (`#cd-d/h/m`), then a "Lucky Draw" giveaway card (`.raffle`): name + email → Formspree (subject "giveaway entry + mailing list"); prize = 50% off one ring from the first drop; free entry, no purchase necessary; ENTERED stamp on success. Called a giveaway, not a raffle (paid raffles are nonprofit-only in Arizona).
 - **Custom Order:** lined "work order" card; a red RECEIVED stamp thumps on after a successful Formspree submit.
 - **About:** Ciarra's photo in an oval mirror frame (`img.mirror`).
 - **Easter egg:** tap the cigarette 3× to flick the ash (`#ash`).
