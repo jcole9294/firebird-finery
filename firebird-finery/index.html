@@ -72,6 +72,13 @@
   body.ignite .fire-text{animation-delay:.85s !important}
   body.ignite .title{animation-delay:.85s !important}
   body.ignite .fire-text,body.ignite .title{animation-fill-mode:both !important}
+  /* subtle intro: embers + warm glow + burning letters, no flame wall */
+  .inferno svg{display:none !important}
+  body.inferno-on .inferno{pointer-events:none}
+  .inferno::after{opacity:.2}
+  body.inferno-on .heat{animation:heat2 4.2s ease-out forwards}
+  @keyframes heat2{0%{opacity:0}30%{opacity:.5}70%{opacity:.3}100%{opacity:0}}
+  body.ignite .fire-text,body.ignite .title{animation-delay:.4s !important}
   /* ===== MOCKUP: personality layer ===== */
   .scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
@@ -652,12 +659,12 @@
     var b=document.body; b.classList.add('pre-ignite');
     var inf=document.getElementById('inferno');
     if(inf){ var em=inf.querySelector('.embers');
-      for(var i=0;i<34;i++){ var s=document.createElement('span'); s.className='ember'; var sz=2+Math.random()*5;
-        s.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;--t:'+(1.6+Math.random()*1.4)+'s;--d:'+(.25+Math.random()*1.6)+'s;--x:'+((Math.random()-.5)*160)+'px';
+      for(var i=0;i<28;i++){ var s=document.createElement('span'); s.className='ember'; var sz=2+Math.random()*5;
+        s.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;--t:'+(2.4+Math.random()*1.6)+'s;--d:'+(.1+Math.random()*1.4)+'s;--x:'+((Math.random()-.5)*160)+'px';
         em.appendChild(s); }
       b.classList.add('inferno-on');
       var done=function(){ b.classList.remove('inferno-on'); };
-      setTimeout(done,3300); inf.addEventListener('click',done); }
+      setTimeout(done,4800); }
     var go=function(){ if(b.classList.contains('ignite')) return;
       b.classList.remove('pre-ignite'); b.classList.add('ignite');
       setTimeout(function(){ b.classList.remove('ignite'); },4600); };
