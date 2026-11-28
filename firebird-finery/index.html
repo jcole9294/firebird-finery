@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Firebird Finery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fruktur&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fruktur&family=Rye&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#ABC29E;--red:#A64A40;--cream:#F1E8D2;--ember:#FFB23E;--ink:#2E2A24;--band:16vh}
+  :root{--navy:#ABC29E;--red:#A64A40;--cream:#F1E8D2;--ember:#FFB23E;--ink:#2E2A24;--teal:#1F4E4F;--tuscany:#C24B27;--brandy:#DD8632;--paper:#F1E8D2;--band:16vh}
   @supports (height:1svh){:root{--band:16svh}}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--navy)}
@@ -45,7 +45,105 @@
   body.ignite .title{animation:cool 3.4s ease-out forwards}
   @keyframes burn{0%{opacity:0}12%{opacity:1}60%{opacity:1}100%{opacity:0}}
   @keyframes lick{0%{opacity:0;transform:scaleY(.2)}14%{opacity:1;transform:scaleY(1.15)}28%{transform:scaleY(.85)}42%{transform:scaleY(1.3)}58%{opacity:1;transform:scaleY(.9)}100%{opacity:0;transform:translateY(-40px) scaleY(.3)}}
-  @keyframes cool{0%,50%{opacity:0;stroke:#FFB23E}75%{opacity:1;stroke:#FFD89A}100%{opacity:1;stroke:#F4F1EA}}
+  @keyframes cool{0%,50%{opacity:0;stroke:#DD8632}75%{opacity:1;stroke:#F0D79A}100%{opacity:1;stroke:#F4F1EA}}
+
+
+  /* ===== Intro inferno ===== */
+  .inferno{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;overflow:hidden}
+  body.inferno-on .inferno{display:block;pointer-events:auto}
+  .inferno svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+  .inferno::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .75 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+  .heat{position:absolute;inset:0;background:radial-gradient(ellipse 120% 70% at 50% 105%,rgba(221,134,50,.7),rgba(166,74,64,.3) 45%,transparent 72%);opacity:0}
+  body.inferno-on .heat{animation:heat 2.9s ease-out forwards}
+  @keyframes heat{0%{opacity:0}25%{opacity:1}70%{opacity:.8}100%{opacity:0}}
+  .ft{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(105%) scaleY(.2)}
+  body.inferno-on .ft{animation:roar 2.7s cubic-bezier(.25,.85,.25,1) forwards}
+  @keyframes roar{0%{transform:translateY(105%) scaleY(.2)}22%{transform:translateY(0) scaleY(1.12)}36%{transform:translateY(0) scaleY(.9)}50%{transform:translateY(-2%) scaleY(1.18)}66%{transform:translateY(-4%) scaleY(.95);opacity:1}100%{transform:translateY(-70%) scaleY(.15);opacity:0}}
+  .ft-in{transform-box:fill-box;transform-origin:50% 100%}
+  body.inferno-on .ft-in{animation:lick .2s ease-in-out infinite alternate}
+  @keyframes lick{from{transform:scaleX(.95) skewX(-3deg)}to{transform:scaleX(1.05) skewX(3deg)}}
+  .ember{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#F6E7C1 0 30%,#DD8632 60%,#C24B27);box-shadow:0 0 8px 3px rgba(221,134,50,.8);opacity:0;
+    animation:ember var(--t) ease-out var(--d) forwards}
+  @keyframes ember{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-105vh)}}
+  .fire-intro .tongue{display:none}
+  body.ignite .fire-text{animation-delay:.85s !important}
+  body.ignite .title{animation-delay:.85s !important}
+  body.ignite .fire-text,body.ignite .title{animation-fill-mode:both !important}
+  /* ===== MOCKUP: personality layer ===== */
+  .scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .display{text-shadow:2px 2px 0 rgba(31,78,79,.30)}
+  .rye{font-family:Rye,serif;font-weight:400}
+  /* ticker */
+  .ticker{position:fixed;top:0;left:0;right:0;height:34px;z-index:20;background:var(--ink);color:var(--paper);overflow:hidden;display:flex;align-items:center;border-bottom:2px solid var(--red)}
+  .ticker .track{display:flex;white-space:nowrap;font-family:Rye,serif;font-size:14px;letter-spacing:.14em;animation:tick 32s linear infinite}
+  .ticker .track span{padding-right:28px}
+  .ticker b{color:var(--brandy);font-weight:400}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  header{top:34px !important}
+  #home{padding-top:34px}
+  /* match-strike buttons */
+  .btn,.solid{position:relative;transition:background .2s,color .2s,box-shadow .25s}
+  .btn::before,.solid::before{content:"";position:absolute;left:18px;top:50%;width:11px;height:16px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+    background:radial-gradient(circle at 50% 72%,#FFF1B8 0 22%,#FFB23E 45%,var(--tuscany) 80%);transform:translateY(-50%) scale(0);transform-origin:50% 100%;transition:transform .18s}
+  .btn:hover,.solid:hover,.btn.lit,.solid.lit{background:var(--red) !important;color:var(--paper) !important;box-shadow:0 0 0 2px var(--red),0 0 22px 4px rgba(221,134,50,.65)}
+  .btn:hover::before,.solid:hover::before,.btn.lit::before,.solid.lit::before{transform:translateY(-50%) scale(1);animation:flicker .35s infinite alternate}
+  @keyframes flicker{from{transform:translateY(-50%) scale(1) rotate(-6deg)}to{transform:translateY(-55%) scale(1.15,1.25) rotate(5deg)}}
+  /* doodles */
+  .doodle{position:absolute;color:var(--red);stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;animation:bob 6s ease-in-out infinite;transform-origin:50% 90%}
+  .doodle.inline{position:static;display:inline-block;vertical-align:middle}
+  @keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+  .d-bird{width:92px;left:5%;top:38%}
+  .d-snake{width:44px;right:7%;top:52%;animation-duration:7s}
+  @media (min-width:1240px){.d-bird{left:16%}.d-snake{right:17%}}
+  #home{pointer-events:none}#home .btns,#home a{pointer-events:auto}
+  .scene .cig{pointer-events:auto;cursor:pointer}
+  #ash{transform-box:fill-box;transform-origin:100% 50%}
+  #ash.flick{animation:ashflick 1.3s ease-out forwards}
+  @keyframes ashflick{to{transform:translate(-40px,-18px) rotate(-40deg);opacity:0}}
+  /* flash-sheet gallery */
+  details.year .grid{gap:40px 30px !important;padding:22px 6px 34px !important}
+  .piece{background:var(--paper);padding:12px 12px 16px;border:2px solid var(--red);
+    box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--red),6px 8px 0 6px rgba(46,42,36,.22);position:relative;transform:rotate(-.7deg);transition:transform .25s}
+  .grid .piece:nth-of-type(even){transform:rotate(.8deg)}
+  .piece:hover{transform:rotate(0) translateY(-4px) !important}
+  .piece::before{content:attr(data-no);position:absolute;top:-15px;left:16px;z-index:3;background:var(--red);color:var(--paper);font-family:Rye,serif;font-size:13px;letter-spacing:.1em;padding:3px 10px;border-radius:3px}
+  .piece .shot{border:2px solid var(--ink) !important;border-radius:2px !important}
+  .piece figcaption{text-align:center;margin-top:12px !important}
+  .piece .piece-name{font-family:Rye,serif !important;color:var(--red);font-size:21px !important;text-shadow:none}
+  .piece .accent{color:var(--ink) !important;font-size:12.5px !important;margin-top:4px}
+  .piece .accent::before,.piece .accent::after{content:" \2605 ";color:var(--red)}
+  details.year summary .display::before{content:"\2605 ";font-size:.6em;vertical-align:middle;color:var(--teal)}
+  /* lucky ticket */
+  .ticket{position:relative;background:var(--paper);border:3px solid var(--red);border-radius:8px;padding:10px;box-shadow:7px 9px 0 rgba(46,42,36,.25);max-width:620px;margin:0 auto;width:100%;transform:rotate(-1deg)}
+  .ticket-in{border:2px dashed var(--red);border-radius:5px;padding:30px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .t-small{font-family:Rye,serif;color:var(--red);letter-spacing:.24em;font-size:14px}
+  .t-big{font-size:clamp(44px,10vw,64px);color:var(--red);line-height:1}
+  .t-date{font-family:Rye,serif;font-size:22px;color:var(--ink)}
+  .countdown{display:flex;gap:18px;margin:8px 0}
+  .countdown div{display:flex;flex-direction:column;align-items:center}
+  .countdown b{font-family:Rye,serif;font-weight:400;font-size:36px;color:var(--teal);line-height:1}
+  .countdown span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .t-luck{font-style:italic;font-size:16px}
+  .ticket .d-snake2{width:34px;right:16px;bottom:14px;top:auto}
+  /* work order */
+  .workorder{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:22px 20px 26px;box-shadow:7px 9px 0 rgba(46,42,36,.22);
+    background-image:repeating-linear-gradient(transparent 0 31px,rgba(166,74,64,.12) 31px 32px)}
+  .wo-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:3px double var(--red);padding-bottom:10px;margin-bottom:18px;font-family:Rye,serif;color:var(--red);letter-spacing:.12em;font-size:15px}
+  .workorder input,.workorder select,.workorder textarea{background:rgba(255,255,255,.55)}
+  .stamp{position:absolute;right:22px;top:38%;font-family:Rye,serif;font-size:42px;color:var(--red);border:4px solid var(--red);border-radius:6px;padding:4px 14px;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+  .workorder.stamped .stamp{animation:thump .45s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes thump{to{transform:rotate(-14deg) scale(1);opacity:.85}}
+  /* mirror frame */
+  img.mirror{border-radius:50% / 44% !important;border:0 !important;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--red),0 0 0 15px var(--paper),0 0 0 17px var(--red),10px 12px 0 17px rgba(46,42,36,.2) !important;margin:18px}
+  /* mockup fixes */
+  header{background:rgba(171,194,158,.94) !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:10}
+  @media (max-width:600px){header{padding:12px 18px !important}header a.logo{font-size:26px !important}header nav{gap:14px !important;font-size:12.5px !important}}
+  img.mirror{max-width:min(420px,calc(100% - 40px)) !important;box-sizing:border-box}
+  .d-bird{top:27% !important}
+  .piece .accent::before,.piece .accent::after{content:none !important}
+  @media (prefers-reduced-motion:reduce){.doodle,.ticker .track{animation:none}}
   .title{transition:opacity .4s}
   body:not(.on-home) .title{opacity:0}
 
@@ -115,6 +213,24 @@
 </head>
 <body>
 
+<!-- Intro: wall of fire on first arrival -->
+<div class="inferno" id="inferno" aria-hidden="true">
+  <div class="heat"></div>
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <filter id="rag" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+      </filter>
+      <path id="ft0" d="M-124 920 C-172 787 -144 667 -117 582 C-91 486 -126 389 -95 317 C-72 401 -48 437 -32 522 C-25 462 -9 425 -21 347 C29 462 56 606 42 715 C82 787 77 872 55 920 Z"/><path id="ft1" d="M102 920 C132 798 90 687 53 609 C16 520 37 431 -2 365 C-14 442 -32 476 -37 553 C-51 498 -71 465 -69 392 C-103 498 -111 631 -83 731 C-113 798 -97 876 -70 920 Z"/><path id="ft2" d="M-40 920 C-72 788 -27 669 12 585 C51 489 28 394 70 322 C82 406 102 442 107 525 C122 465 143 430 141 352 C177 465 186 609 157 717 C189 788 172 872 143 920 Z"/><path id="ft3" d="M206 920 C248 805 197 700 153 627 C108 543 138 459 90 396 C72 470 48 501 39 574 C22 522 -2 491 3 422 C-44 522 -59 648 -26 742 C-67 805 -49 878 -15 920 Z"/><path id="ft4" d="M43 920 C-5 788 34 668 69 584 C104 488 69 392 109 319 C131 404 156 440 170 524 C181 464 201 428 192 349 C243 464 266 608 244 716 C286 788 275 872 248 920 Z"/><path id="ft5" d="M86 920 C36 798 75 687 111 610 C146 521 110 432 150 366 C173 443 199 477 214 554 C225 499 246 466 235 394 C289 499 314 632 291 732 C336 798 325 876 297 920 Z"/><path id="ft6" d="M148 920 C103 807 147 704 186 632 C225 550 192 468 236 406 C256 478 281 509 293 581 C306 530 328 499 320 432 C370 530 389 653 362 745 C404 807 390 879 360 920 Z"/><path id="ft7" d="M172 920 C120 813 164 716 204 648 C244 570 206 492 251 434 C275 502 303 531 318 599 C331 551 353 522 343 458 C399 551 424 667 398 755 C445 813 432 881 400 920 Z"/><path id="ft8" d="M220 920 C175 782 219 656 257 568 C296 468 264 367 306 292 C327 380 351 417 363 505 C376 443 398 405 390 323 C439 443 459 593 432 706 C474 782 460 870 430 920 Z"/><path id="ft9" d="M284 920 C246 797 293 685 334 606 C376 517 348 427 393 360 C409 438 432 472 440 550 C455 494 477 461 473 388 C516 494 530 629 499 729 C537 797 520 875 489 920 Z"/><path id="ft10" d="M312 920 C275 787 326 667 370 583 C416 486 389 390 437 318 C452 402 474 438 481 522 C498 462 522 426 519 348 C562 462 572 607 539 715 C576 787 557 872 524 920 Z"/><path id="ft11" d="M50 900 C77 813 41 735 9 679 C-23 616 -3 553 -37 506 C-48 561 -64 585 -69 640 C-81 601 -98 577 -96 526 C-127 601 -135 695 -111 766 C-138 813 -124 868 -101 900 Z"/><path id="ft12" d="M98 900 C141 816 116 739 91 686 C67 625 98 563 70 517 C49 571 28 594 13 648 C7 609 -7 586 3 537 C-42 609 -66 701 -53 770 C-89 816 -84 869 -64 900 Z"/><path id="ft13" d="M191 900 C229 799 187 708 149 643 C112 570 139 497 99 442 C82 506 61 533 52 598 C39 552 18 524 23 465 C-19 552 -33 662 -7 744 C-42 799 -28 863 0 900 Z"/><path id="ft14" d="M234 900 C263 823 227 754 195 705 C163 649 185 594 150 552 C138 601 120 621 114 670 C102 635 85 614 88 569 C55 635 45 719 68 782 C40 823 53 872 77 900 Z"/><path id="ft15" d="M118 900 C83 815 110 737 136 683 C161 621 135 559 164 513 C180 567 199 590 210 645 C217 606 232 583 224 532 C263 606 280 699 264 768 C296 815 289 869 268 900 Z"/><path id="ft16" d="M167 900 C119 806 147 720 174 660 C200 592 165 523 196 472 C220 532 244 557 260 617 C267 575 283 549 270 493 C321 575 349 677 335 754 C376 806 370 866 348 900 Z"/><path id="ft17" d="M239 900 C193 816 220 739 246 685 C271 624 238 562 267 516 C289 570 312 593 327 647 C334 608 348 585 337 535 C384 608 410 700 396 769 C434 816 429 869 408 900 Z"/><path id="ft18" d="M443 900 C469 818 430 743 396 690 C361 630 380 571 343 526 C333 578 316 600 312 653 C299 615 281 593 282 544 C252 615 245 705 272 773 C245 818 260 870 285 900 Z"/><path id="ft19" d="M502 900 C537 799 509 707 483 642 C458 569 484 495 455 440 C438 504 419 532 409 596 C401 550 386 523 394 463 C355 550 338 661 354 744 C323 799 330 863 351 900 Z"/>
+    </defs>
+    <g filter="url(#rag)"><g class="ft" style="animation-delay:0.13s"><g class="ft-in" style="animation-duration:0.15s"><use href="#ft0" fill="#2E2A24"/><use href="#ft0" fill="#A64A40" transform="translate(-35 920) scale(0.955) translate(35 -920)" style="translate:3px -3px"/><use href="#ft0" fill="#C24B27" transform="translate(-35 920) scale(0.9) translate(35 -914)"/><use href="#ft0" fill="#DD8632" transform="translate(-35 920) scale(0.74) translate(35 -908)"/><use href="#ft0" fill="#F0D79A" transform="translate(-35 920) scale(0.52) translate(35 -902)"/></g></g><g class="ft" style="animation-delay:0.15s"><g class="ft-in" style="animation-duration:0.22s"><use href="#ft1" fill="#2E2A24"/><use href="#ft1" fill="#A64A40" transform="translate(16 920) scale(0.955) translate(-16 -920)" style="translate:3px -3px"/><use href="#ft1" fill="#C24B27" transform="translate(16 920) scale(0.9) translate(-16 -914)"/><use href="#ft1" fill="#DD8632" transform="translate(16 920) scale(0.74) translate(-16 -908)"/><use href="#ft1" fill="#F0D79A" transform="translate(16 920) scale(0.52) translate(-16 -902)"/></g></g><g class="ft" style="animation-delay:0.14s"><g class="ft-in" style="animation-duration:0.24s"><use href="#ft2" fill="#2E2A24"/><use href="#ft2" fill="#A64A40" transform="translate(51 920) scale(0.955) translate(-51 -920)" style="translate:3px -3px"/><use href="#ft2" fill="#C24B27" transform="translate(51 920) scale(0.9) translate(-51 -914)"/><use href="#ft2" fill="#DD8632" transform="translate(51 920) scale(0.74) translate(-51 -908)"/><use href="#ft2" fill="#F0D79A" transform="translate(51 920) scale(0.52) translate(-51 -902)"/></g></g><g class="ft" style="animation-delay:0.11s"><g class="ft-in" style="animation-duration:0.22s"><use href="#ft3" fill="#2E2A24"/><use href="#ft3" fill="#A64A40" transform="translate(95 920) scale(0.955) translate(-95 -920)" style="translate:3px -3px"/><use href="#ft3" fill="#C24B27" transform="translate(95 920) scale(0.9) translate(-95 -914)"/><use href="#ft3" fill="#DD8632" transform="translate(95 920) scale(0.74) translate(-95 -908)"/><use href="#ft3" fill="#F0D79A" transform="translate(95 920) scale(0.52) translate(-95 -902)"/></g></g><g class="ft" style="animation-delay:0.02s"><g class="ft-in" style="animation-duration:0.15s"><use href="#ft4" fill="#2E2A24"/><use href="#ft4" fill="#A64A40" transform="translate(145 920) scale(0.955) translate(-145 -920)" style="translate:3px -3px"/><use href="#ft4" fill="#C24B27" transform="translate(145 920) scale(0.9) translate(-145 -914)"/><use href="#ft4" fill="#DD8632" transform="translate(145 920) scale(0.74) translate(-145 -908)"/><use href="#ft4" fill="#F0D79A" transform="translate(145 920) scale(0.52) translate(-145 -902)"/></g></g><g class="ft" style="animation-delay:0.16s"><g class="ft-in" style="animation-duration:0.17s"><use href="#ft5" fill="#2E2A24"/><use href="#ft5" fill="#A64A40" transform="translate(192 920) scale(0.955) translate(-192 -920)" style="translate:3px -3px"/><use href="#ft5" fill="#C24B27" transform="translate(192 920) scale(0.9) translate(-192 -914)"/><use href="#ft5" fill="#DD8632" transform="translate(192 920) scale(0.74) translate(-192 -908)"/><use href="#ft5" fill="#F0D79A" transform="translate(192 920) scale(0.52) translate(-192 -902)"/></g></g><g class="ft" style="animation-delay:0.31s"><g class="ft-in" style="animation-duration:0.21s"><use href="#ft6" fill="#2E2A24"/><use href="#ft6" fill="#A64A40" transform="translate(254 920) scale(0.955) translate(-254 -920)" style="translate:3px -3px"/><use href="#ft6" fill="#C24B27" transform="translate(254 920) scale(0.9) translate(-254 -914)"/><use href="#ft6" fill="#DD8632" transform="translate(254 920) scale(0.74) translate(-254 -908)"/><use href="#ft6" fill="#F0D79A" transform="translate(254 920) scale(0.52) translate(-254 -902)"/></g></g><g class="ft" style="animation-delay:0.05s"><g class="ft-in" style="animation-duration:0.19s"><use href="#ft7" fill="#2E2A24"/><use href="#ft7" fill="#A64A40" transform="translate(286 920) scale(0.955) translate(-286 -920)" style="translate:3px -3px"/><use href="#ft7" fill="#C24B27" transform="translate(286 920) scale(0.9) translate(-286 -914)"/><use href="#ft7" fill="#DD8632" transform="translate(286 920) scale(0.74) translate(-286 -908)"/><use href="#ft7" fill="#F0D79A" transform="translate(286 920) scale(0.52) translate(-286 -902)"/></g></g><g class="ft" style="animation-delay:0.11s"><g class="ft-in" style="animation-duration:0.21s"><use href="#ft8" fill="#2E2A24"/><use href="#ft8" fill="#A64A40" transform="translate(325 920) scale(0.955) translate(-325 -920)" style="translate:3px -3px"/><use href="#ft8" fill="#C24B27" transform="translate(325 920) scale(0.9) translate(-325 -914)"/><use href="#ft8" fill="#DD8632" transform="translate(325 920) scale(0.74) translate(-325 -908)"/><use href="#ft8" fill="#F0D79A" transform="translate(325 920) scale(0.52) translate(-325 -902)"/></g></g><g class="ft" style="animation-delay:0.17s"><g class="ft-in" style="animation-duration:0.21s"><use href="#ft9" fill="#2E2A24"/><use href="#ft9" fill="#A64A40" transform="translate(387 920) scale(0.955) translate(-387 -920)" style="translate:3px -3px"/><use href="#ft9" fill="#C24B27" transform="translate(387 920) scale(0.9) translate(-387 -914)"/><use href="#ft9" fill="#DD8632" transform="translate(387 920) scale(0.74) translate(-387 -908)"/><use href="#ft9" fill="#F0D79A" transform="translate(387 920) scale(0.52) translate(-387 -902)"/></g></g><g class="ft" style="animation-delay:0.10s"><g class="ft-in" style="animation-duration:0.18s"><use href="#ft10" fill="#2E2A24"/><use href="#ft10" fill="#A64A40" transform="translate(418 920) scale(0.955) translate(-418 -920)" style="translate:3px -3px"/><use href="#ft10" fill="#C24B27" transform="translate(418 920) scale(0.9) translate(-418 -914)"/><use href="#ft10" fill="#DD8632" transform="translate(418 920) scale(0.74) translate(-418 -908)"/><use href="#ft10" fill="#F0D79A" transform="translate(418 920) scale(0.52) translate(-418 -902)"/></g></g><g class="ft" style="animation-delay:0.14s"><g class="ft-in" style="animation-duration:0.22s"><use href="#ft11" fill="#2E2A24"/><use href="#ft11" fill="#A64A40" transform="translate(-25 900) scale(0.955) translate(25 -900)" style="translate:3px -3px"/><use href="#ft11" fill="#C24B27" transform="translate(-25 900) scale(0.9) translate(25 -894)"/><use href="#ft11" fill="#DD8632" transform="translate(-25 900) scale(0.74) translate(25 -888)"/><use href="#ft11" fill="#F0D79A" transform="translate(-25 900) scale(0.52) translate(25 -882)"/></g></g><g class="ft" style="animation-delay:0.28s"><g class="ft-in" style="animation-duration:0.19s"><use href="#ft12" fill="#2E2A24"/><use href="#ft12" fill="#A64A40" transform="translate(17 900) scale(0.955) translate(-17 -900)" style="translate:3px -3px"/><use href="#ft12" fill="#C24B27" transform="translate(17 900) scale(0.9) translate(-17 -894)"/><use href="#ft12" fill="#DD8632" transform="translate(17 900) scale(0.74) translate(-17 -888)"/><use href="#ft12" fill="#F0D79A" transform="translate(17 900) scale(0.52) translate(-17 -882)"/></g></g><g class="ft" style="animation-delay:0.25s"><g class="ft-in" style="animation-duration:0.23s"><use href="#ft13" fill="#2E2A24"/><use href="#ft13" fill="#A64A40" transform="translate(96 900) scale(0.955) translate(-96 -900)" style="translate:3px -3px"/><use href="#ft13" fill="#C24B27" transform="translate(96 900) scale(0.9) translate(-96 -894)"/><use href="#ft13" fill="#DD8632" transform="translate(96 900) scale(0.74) translate(-96 -888)"/><use href="#ft13" fill="#F0D79A" transform="translate(96 900) scale(0.52) translate(-96 -882)"/></g></g><g class="ft" style="animation-delay:0.29s"><g class="ft-in" style="animation-duration:0.20s"><use href="#ft14" fill="#2E2A24"/><use href="#ft14" fill="#A64A40" transform="translate(155 900) scale(0.955) translate(-155 -900)" style="translate:3px -3px"/><use href="#ft14" fill="#C24B27" transform="translate(155 900) scale(0.9) translate(-155 -894)"/><use href="#ft14" fill="#DD8632" transform="translate(155 900) scale(0.74) translate(-155 -888)"/><use href="#ft14" fill="#F0D79A" transform="translate(155 900) scale(0.52) translate(-155 -882)"/></g></g><g class="ft" style="animation-delay:0.45s"><g class="ft-in" style="animation-duration:0.21s"><use href="#ft15" fill="#2E2A24"/><use href="#ft15" fill="#A64A40" transform="translate(193 900) scale(0.955) translate(-193 -900)" style="translate:3px -3px"/><use href="#ft15" fill="#C24B27" transform="translate(193 900) scale(0.9) translate(-193 -894)"/><use href="#ft15" fill="#DD8632" transform="translate(193 900) scale(0.74) translate(-193 -888)"/><use href="#ft15" fill="#F0D79A" transform="translate(193 900) scale(0.52) translate(-193 -882)"/></g></g><g class="ft" style="animation-delay:0.39s"><g class="ft-in" style="animation-duration:0.23s"><use href="#ft16" fill="#2E2A24"/><use href="#ft16" fill="#A64A40" transform="translate(258 900) scale(0.955) translate(-258 -900)" style="translate:3px -3px"/><use href="#ft16" fill="#C24B27" transform="translate(258 900) scale(0.9) translate(-258 -894)"/><use href="#ft16" fill="#DD8632" transform="translate(258 900) scale(0.74) translate(-258 -888)"/><use href="#ft16" fill="#F0D79A" transform="translate(258 900) scale(0.52) translate(-258 -882)"/></g></g><g class="ft" style="animation-delay:0.14s"><g class="ft-in" style="animation-duration:0.15s"><use href="#ft17" fill="#2E2A24"/><use href="#ft17" fill="#A64A40" transform="translate(323 900) scale(0.955) translate(-323 -900)" style="translate:3px -3px"/><use href="#ft17" fill="#C24B27" transform="translate(323 900) scale(0.9) translate(-323 -894)"/><use href="#ft17" fill="#DD8632" transform="translate(323 900) scale(0.74) translate(-323 -888)"/><use href="#ft17" fill="#F0D79A" transform="translate(323 900) scale(0.52) translate(-323 -882)"/></g></g><g class="ft" style="animation-delay:0.17s"><g class="ft-in" style="animation-duration:0.15s"><use href="#ft18" fill="#2E2A24"/><use href="#ft18" fill="#A64A40" transform="translate(364 900) scale(0.955) translate(-364 -900)" style="translate:3px -3px"/><use href="#ft18" fill="#C24B27" transform="translate(364 900) scale(0.9) translate(-364 -894)"/><use href="#ft18" fill="#DD8632" transform="translate(364 900) scale(0.74) translate(-364 -888)"/><use href="#ft18" fill="#F0D79A" transform="translate(364 900) scale(0.52) translate(-364 -882)"/></g></g><g class="ft" style="animation-delay:0.21s"><g class="ft-in" style="animation-duration:0.17s"><use href="#ft19" fill="#2E2A24"/><use href="#ft19" fill="#A64A40" transform="translate(426 900) scale(0.955) translate(-426 -900)" style="translate:3px -3px"/><use href="#ft19" fill="#C24B27" transform="translate(426 900) scale(0.9) translate(-426 -894)"/><use href="#ft19" fill="#DD8632" transform="translate(426 900) scale(0.74) translate(-426 -888)"/><use href="#ft19" fill="#F0D79A" transform="translate(426 900) scale(0.52) translate(-426 -882)"/></g></g></g>
+  </svg>
+  <div class="embers"></div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="track"><span>HANDMADE IN THE DESERT <b>&#9733;</b></span><span>STERLING SILVER <b>&#9733;</b></span><span>TURQUOISE <b>&#9733;</b></span><span>NO TWO ALIKE <b>&#9733;</b></span><span>MAY LUCK FIND YOU <b>&#9733;</b></span><span>HANDMADE IN THE DESERT <b>&#9733;</b></span><span>STERLING SILVER <b>&#9733;</b></span><span>TURQUOISE <b>&#9733;</b></span><span>NO TWO ALIKE <b>&#9733;</b></span><span>MAY LUCK FIND YOU <b>&#9733;</b></span><span>HANDMADE IN THE DESERT <b>&#9733;</b></span><span>STERLING SILVER <b>&#9733;</b></span><span>TURQUOISE <b>&#9733;</b></span><span>NO TWO ALIKE <b>&#9733;</b></span><span>MAY LUCK FIND YOU <b>&#9733;</b></span><span>HANDMADE IN THE DESERT <b>&#9733;</b></span><span>STERLING SILVER <b>&#9733;</b></span><span>TURQUOISE <b>&#9733;</b></span><span>NO TWO ALIKE <b>&#9733;</b></span><span>MAY LUCK FIND YOU <b>&#9733;</b></span></div></div>
+
 <!-- Fixed background: navy sky, red ground, cigarette, tall smoke, "Firebird" -->
 <div class="scene" aria-hidden="true">
   <div class="band"></div>
@@ -148,8 +264,8 @@
         <feMerge><feMergeNode in="g"/><feMergeNode in="d"/></feMerge>
       </filter>
       <linearGradient id="firetext" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="45">
-        <stop offset="0" stop-color="#FFF1B8"/><stop offset="0.4" stop-color="#FFB23E"/>
-        <stop offset="0.8" stop-color="#E0582B"/><stop offset="1" stop-color="#A64A40"/>
+        <stop offset="0" stop-color="#F6E7C1"/><stop offset="0.4" stop-color="#DD8632"/>
+        <stop offset="0.8" stop-color="#C24B27"/><stop offset="1" stop-color="#A64A40"/>
       </linearGradient>
       <linearGradient id="firetongue" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stop-color="#FFE7A0"/><stop offset="0.45" stop-color="#FFB23E"/>
@@ -178,7 +294,7 @@
     </g>
     <!-- Intro: "Firebird" bursts into flame, then cools to off-white -->
     <g class="fire-intro" filter="url(#firefx)" aria-hidden="true">
-      <text class="fire-text" x="300" y="150" text-anchor="middle" font-family="Fruktur, serif" font-size="130" textLength="540" lengthAdjust="spacingAndGlyphs" fill="url(#firetext)" stroke="#FFB23E" stroke-width="2">Firebird</text>
+      <text class="fire-text" x="300" y="150" text-anchor="middle" font-family="Fruktur, serif" font-size="130" textLength="540" lengthAdjust="spacingAndGlyphs" fill="url(#firetext)" stroke="#DD8632" stroke-width="2">Firebird</text>
       <g fill="url(#firetongue)">
         <g transform="translate(27,62) scale(1.1)"><path class="tongue" style="animation-delay:0.00s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
         <g transform="translate(87,70) scale(1.1)"><path class="tongue" style="animation-delay:0.07s" d="M30 2 C 37 18, 52 28, 49 50 C 47 68, 37 76, 41 94 C 29 86, 15 80, 12 60 C 9 42, 22 34, 19 16 C 26 24, 29 14, 30 2 Z"/></g>
@@ -195,7 +311,7 @@
   <svg class="cig" viewBox="0 0 420 60">
     <rect x="210" y="22" width="150" height="20" rx="3" fill="#F1E8D2"/>
     <rect x="320" y="22" width="40" height="20" rx="3" fill="#D9A86A"/>
-    <rect x="200" y="22" width="12" height="20" rx="2" fill="#8E877A"/>
+    <rect id="ash" x="200" y="22" width="12" height="20" rx="2" fill="#8E877A"/>
     <circle cx="202" cy="32" r="5" fill="#FFB23E"/>
     <g transform="rotate(-8 75 44)">
       <rect x="40" y="36" width="70" height="16" rx="3" fill="#F1E8D2"/>
@@ -207,6 +323,8 @@
 <!-- HOME -->
 <section id="home" class="page">
   <h1 class="sr">Firebird Finery</h1>
+  <svg class="doodle d-bird" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 60 C 40 42, 68 40, 86 50"/><path d="M44 48 C 38 24, 56 10, 70 4 C 64 24, 70 34, 62 46"/><path d="M56 46 C 70 26, 94 22, 112 20 C 96 34, 86 44, 76 50"/><path d="M86 50 C 92 44, 98 44, 100 47 L 110 46 L 100 52 C 96 56, 90 56, 86 50"/><circle cx="96" cy="48" r="1.6" fill="currentColor"/><path d="M22 60 C 10 56, 4 70, 12 80"/><path d="M25 62 C 18 72, 22 85, 30 90"/><path d="M29 63 C 32 75, 40 82, 46 92"/></svg>
+  <svg class="doodle d-snake" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134"/><ellipse cx="30" cy="5" rx="7" ry="6"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3"/></svg>
   <nav class="btns" aria-label="Main">
     <a class="btn" href="#drops">Drops</a>
     <a class="btn" href="#gallery">Gallery</a>
@@ -224,9 +342,15 @@
   </header>
   <main>
     <div><h1 class="display">Drops</h1><p class="lede">New collections, released in small batches. When they're gone, they're gone.</p></div>
-    <div style="border:2px solid var(--red);border-radius:12px;padding:48px 24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
-      <span class="accent">Coming soon</span>
-      <h2 class="display" style="margin:0;font-size:clamp(36px,7vw,56px);color:var(--red)">First drop coming January 2027</h2>
+    <div class="ticket">
+      <div class="ticket-in">
+        <span class="t-small">&#9733; ADMIT ONE &#9733;</span>
+        <span class="display t-big">First Drop</span>
+        <span class="t-date">January 2027</span>
+        <div class="countdown"><div><b id="cd-d">--</b><span>days</span></div><div><b id="cd-h">--</b><span>hrs</span></div><div><b id="cd-m">--</b><span>min</span></div></div>
+        <span class="t-luck">May luck find you.</span>
+      </div>
+      <svg class="doodle d-snake2" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134"/><ellipse cx="30" cy="5" rx="7" ry="6"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3"/></svg>
     </div>
     <div class="notify">
       <div><h2 class="display">Next drop</h2><p style="margin:6px 0 0">Get a heads-up before it goes live.</p></div>
@@ -249,17 +373,28 @@
     <nav aria-label="Main"><a href="#drops">Drops</a><a href="#gallery" class="on">Gallery</a><a href="#custom">Custom Order</a><a href="#about">About</a></nav>
   </header>
   <main>
-    <div><h1 class="display">Gallery</h1><p class="lede">Past pieces and one-of-a-kind commissions.</p></div>
-    <details class="year" open>
-      <summary><span class="display">2024</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+    <div><h1 class="display" style="display:flex;align-items:center;gap:14px">Gallery <svg class="doodle inline" style="width:78px" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 60 C 40 42, 68 40, 86 50"/><path d="M44 48 C 38 24, 56 10, 70 4 C 64 24, 70 34, 62 46"/><path d="M56 46 C 70 26, 94 22, 112 20 C 96 34, 86 44, 76 50"/><path d="M86 50 C 92 44, 98 44, 100 47 L 110 46 L 100 52 C 96 56, 90 56, 86 50"/><circle cx="96" cy="48" r="1.6" fill="currentColor"/><path d="M22 60 C 10 56, 4 70, 12 80"/><path d="M25 62 C 18 72, 22 85, 30 90"/><path d="M29 63 C 32 75, 40 82, 46 92"/></svg></h1><p class="lede">Past pieces and one-of-a-kind commissions.</p></div>
+    <details class="year">
+      <summary><span class="display">2027</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/chloride-1.jpg" alt="Chloride, Moonstone &amp; Sterling Silver" loading="lazy" style="object-position:50% 35%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/chloride-2.jpg" alt="Chloride, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Chloride</div><div class="accent">Moonstone &amp; Sterling Silver · 2024</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/wickenburg-1.jpg" alt="Wickenburg, White Buffalo &amp; Sterling Silver" loading="lazy" style="object-position:50% 38%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/wickenburg-2.jpg" alt="Wickenburg, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Wickenburg</div><div class="accent">White Buffalo &amp; Sterling Silver · 2024</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/jerome-1.jpg" alt="Jerome, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:47% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/jerome-2.jpg" alt="Jerome, photo 2"><img src="images/jerome-3.jpg" alt="Jerome, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Jerome</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/oatman-1.jpg" alt="Oatman, Rhodonite &amp; Sterling Silver" loading="lazy" style="object-position:50% 52%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/oatman-2.jpg" alt="Oatman, photo 2"><img src="images/oatman-3.jpg" alt="Oatman, photo 3"><img src="images/oatman-4.jpg" alt="Oatman, photo 4"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Oatman</div><div class="accent">Rhodonite &amp; Sterling Silver · 2024</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/prescott-1.jpg" alt="Prescott, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 55%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/prescott-2.jpg" alt="Prescott, photo 2"><img src="images/prescott-3.jpg" alt="Prescott, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Prescott</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/vulture-1.jpg" alt="Vulture, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/vulture-2.jpg" alt="Vulture, photo 2"><img src="images/vulture-3.jpg" alt="Vulture, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Vulture</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
-      <!-- GALLERY 2024 PIECES GO HERE -->
+      <!-- GALLERY 2027 PIECES GO HERE -->
+      </div>
+      <div class="empty-note" style="font-style:normal;border:2px solid var(--red);border-radius:12px;padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <span class="accent">Coming soon</span>
+        <span class="display" style="font-size:clamp(30px,6vw,44px);color:var(--red)">New work in the fire</span>
+        <span style="font-size:17px;line-height:1.5;max-width:460px">The 2027 collection starts with our first drop in January.</span>
+        <a class="solid" href="#drops">Get notified</a>
+      </div>
+    </details>
+    <details class="year" open>
+      <summary><span class="display">2026</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/tombstone-1.jpg" alt="Tombstone, Dino Bone &amp; Sterling Silver" loading="lazy" style="object-position:57% 68%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/tombstone-2.jpg" alt="Tombstone, photo 2"><img src="images/tombstone-3.jpg" alt="Tombstone, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Tombstone</div><div class="accent">Dino Bone &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/bisbee-1.jpg" alt="Bisbee, Sterling Silver" loading="lazy" style="object-position:45% 52%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/bisbee-2.jpg" alt="Bisbee, photo 2"><img src="images/bisbee-3.jpg" alt="Bisbee, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Bisbee</div><div class="accent">Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/cleator-1.jpg" alt="Cleator, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:52% 42%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/cleator-2.jpg" alt="Cleator, photo 2"><img src="images/cleator-3.jpg" alt="Cleator, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Cleator</div><div class="accent">Turquoise &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/two-guns-1.jpg" alt="Two Guns, White Buffalo &amp; Sterling Silver" loading="lazy" style="object-position:48% 45%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/two-guns-2.jpg" alt="Two Guns, photo 2"><img src="images/two-guns-3.jpg" alt="Two Guns, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Two Guns</div><div class="accent">White Buffalo &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/ruby-1.jpg" alt="Ruby, Ruby &amp; Sterling Silver" loading="lazy" style="object-position:55% 58%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/ruby-2.jpg" alt="Ruby, photo 2"><img src="images/ruby-3.jpg" alt="Ruby, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Ruby</div><div class="accent">Ruby &amp; Sterling Silver · 2026</div></figcaption></figure>
+      <!-- GALLERY 2026 PIECES GO HERE -->
       </div>
       <p class="empty-note">Pieces coming soon.</p>
     </details>
@@ -278,28 +413,17 @@
       <p class="empty-note">Pieces coming soon.</p>
     </details>
     <details class="year">
-      <summary><span class="display">2026</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
+      <summary><span class="display">2024</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/tombstone-1.jpg" alt="Tombstone, Dino Bone &amp; Sterling Silver" loading="lazy" style="object-position:57% 68%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/tombstone-2.jpg" alt="Tombstone, photo 2"><img src="images/tombstone-3.jpg" alt="Tombstone, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Tombstone</div><div class="accent">Dino Bone &amp; Sterling Silver · 2026</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/bisbee-1.jpg" alt="Bisbee, Sterling Silver" loading="lazy" style="object-position:45% 52%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/bisbee-2.jpg" alt="Bisbee, photo 2"><img src="images/bisbee-3.jpg" alt="Bisbee, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Bisbee</div><div class="accent">Sterling Silver · 2026</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/cleator-1.jpg" alt="Cleator, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:52% 42%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/cleator-2.jpg" alt="Cleator, photo 2"><img src="images/cleator-3.jpg" alt="Cleator, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Cleator</div><div class="accent">Turquoise &amp; Sterling Silver · 2026</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/two-guns-1.jpg" alt="Two Guns, White Buffalo &amp; Sterling Silver" loading="lazy" style="object-position:48% 45%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/two-guns-2.jpg" alt="Two Guns, photo 2"><img src="images/two-guns-3.jpg" alt="Two Guns, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Two Guns</div><div class="accent">White Buffalo &amp; Sterling Silver · 2026</div></figcaption></figure>
-      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/ruby-1.jpg" alt="Ruby, Ruby &amp; Sterling Silver" loading="lazy" style="object-position:55% 58%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/ruby-2.jpg" alt="Ruby, photo 2"><img src="images/ruby-3.jpg" alt="Ruby, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Ruby</div><div class="accent">Ruby &amp; Sterling Silver · 2026</div></figcaption></figure>
-      <!-- GALLERY 2026 PIECES GO HERE -->
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/chloride-1.jpg" alt="Chloride, Moonstone &amp; Sterling Silver" loading="lazy" style="object-position:50% 35%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/chloride-2.jpg" alt="Chloride, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Chloride</div><div class="accent">Moonstone &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/wickenburg-1.jpg" alt="Wickenburg, White Buffalo &amp; Sterling Silver" loading="lazy" style="object-position:50% 38%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/wickenburg-2.jpg" alt="Wickenburg, photo 2"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Wickenburg</div><div class="accent">White Buffalo &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/jerome-1.jpg" alt="Jerome, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:47% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/jerome-2.jpg" alt="Jerome, photo 2"><img src="images/jerome-3.jpg" alt="Jerome, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Jerome</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/oatman-1.jpg" alt="Oatman, Rhodonite &amp; Sterling Silver" loading="lazy" style="object-position:50% 52%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/oatman-2.jpg" alt="Oatman, photo 2"><img src="images/oatman-3.jpg" alt="Oatman, photo 3"><img src="images/oatman-4.jpg" alt="Oatman, photo 4"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Oatman</div><div class="accent">Rhodonite &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/prescott-1.jpg" alt="Prescott, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 55%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/prescott-2.jpg" alt="Prescott, photo 2"><img src="images/prescott-3.jpg" alt="Prescott, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Prescott</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <figure class="piece" style="margin:0"><div class="open-slides"><img class="shot" src="images/vulture-1.jpg" alt="Vulture, Turquoise &amp; Sterling Silver" loading="lazy" style="object-position:50% 50%"><span class="count"></span></div><div class="more-photos" hidden><img src="images/vulture-2.jpg" alt="Vulture, photo 2"><img src="images/vulture-3.jpg" alt="Vulture, photo 3"></div><figcaption style="margin-top:8px"><div class="display piece-name" style="font-size:22px">Vulture</div><div class="accent">Turquoise &amp; Sterling Silver · 2024</div></figcaption></figure>
+      <!-- GALLERY 2024 PIECES GO HERE -->
       </div>
       <p class="empty-note">Pieces coming soon.</p>
-    </details>
-    <details class="year">
-      <summary><span class="display">2027</span><span class="chev" aria-hidden="true">&#8250;</span></summary>
-      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
-      <!-- GALLERY 2027 PIECES GO HERE -->
-      </div>
-      <div class="empty-note" style="font-style:normal;border:2px solid var(--red);border-radius:12px;padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
-        <span class="accent">Coming soon</span>
-        <span class="display" style="font-size:clamp(30px,6vw,44px);color:var(--red)">New work in the fire</span>
-        <span style="font-size:17px;line-height:1.5;max-width:460px">The 2027 collection starts with our first drop in January.</span>
-        <a class="solid" href="#drops">Get notified</a>
-      </div>
     </details>
     <a class="solid" href="#custom" style="align-self:center">Want one of your own?</a>
   </main>
@@ -313,6 +437,7 @@
   </header>
   <main style="max-width:760px">
     <div><h1 class="display">Custom Order</h1><p class="lede">Tell me what you're dreaming up. I'll get back to you with a sketch and a quote.</p></div>
+    <div class="workorder"><div class="wo-head"><span>&#9733; WORK ORDER</span><span>Your Artist: Ciarra</span></div>
     <form class="fs" style="display:flex;flex-direction:column;gap:20px" data-done="Thank you! Your request is in. Ciarra will be in touch soon.">
       <input type="hidden" name="_subject" value="Firebird Finery: new custom order request">
       <input type="hidden" name="form" value="Custom order">
@@ -328,6 +453,7 @@
       <button class="solid" type="submit" style="align-self:flex-start">Send request</button>
       <p class="fs-status" role="status" style="margin:0;font-weight:700"></p>
     </form>
+    <div class="stamp" aria-hidden="true">RECEIVED</div></div>
   </main>
 </section>
 
@@ -340,9 +466,9 @@
   <main>
     <h1 class="display">About Me</h1>
     <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
-      <img class="shot" src="images/ciarra.jpg" alt="Ciarra, maker of Firebird Finery, wearing her turquoise rings" style="flex:1 1 300px;max-width:420px;width:auto;aspect-ratio:4/5;object-position:50% 30%">
+      <img class="mirror" src="images/ciarra.jpg" alt="Ciarra, maker of Firebird Finery, wearing her turquoise rings" style="flex:1 1 300px;max-width:420px;width:auto;aspect-ratio:4/5;object-position:50% 30%">
       <div style="flex:999 1 340px;display:flex;flex-direction:column;gap:24px">
-        <h2 class="display" style="margin:0;font-size:40px;color:var(--red)">Meet the Maker</h2>
+        <h2 class="display" style="margin:0;font-size:40px;color:var(--red)">Meet the Maker <svg class="doodle inline" style="width:46px" viewBox="0 0 80 100" aria-hidden="true"><path d="M20 95 L20 45 C20 38 28 38 28 45 L28 20 C28 13 36 13 36 20 L36 15 C36 8 44 8 44 15 L44 20 C44 13 52 13 52 20 L52 45 C54 38 62 37 62 44 L60 70 C58 88 48 95 40 95 Z"/><path d="M27 64 Q40 53 53 64 Q40 75 27 64 Z"/><circle cx="40" cy="64" r="4"/></svg></h2>
         <p style="margin:0;font-size:18px;line-height:1.6">Hi, I&#8217;m Ciarra, maker of Firebird Finery. This all started as a hobby when I decided to change the dining room of my little apartment into a home studio. I&#8217;m a born and raised desert rat, from Phoenix, Arizona. My grandpa had a passion for Native American arts, history, and jewelry, and traded jewelry all over the West. That sparked my love for this beautiful and challenging craft.</p>
         <p style="margin:0;font-size:18px;line-height:1.6">A few days of the week, I am a nurse in the ER or PACU, but my hobbies take up far more real estate in my mind and in my life. I am happiest outside; I hike, whitewater raft, dirt bike (poorly), and live for a side quest. I hope you enjoy seeing my passions translated into art, and thank you for being here.</p>
         <div style="display:flex;flex-direction:column;gap:12px">
@@ -360,6 +486,19 @@
 
 
 <script>
+  // ===== MOCKUP behaviors =====
+  document.querySelectorAll('.piece').forEach(function(p,i){ p.setAttribute('data-no','No. '+String(i+1).padStart(2,'0')); });
+  document.addEventListener('touchstart',function(e){ var b=e.target.closest&&e.target.closest('.btn,.solid'); if(!b) return;
+    b.classList.add('lit'); setTimeout(function(){ b.classList.remove('lit'); },700); },{passive:true});
+  (function(){ var n=0,t; var cig=document.querySelector('.scene .cig'), ash=document.getElementById('ash');
+    if(cig&&ash) cig.addEventListener('click',function(){ n++; clearTimeout(t); t=setTimeout(function(){n=0;},900);
+      if(n>=3){ n=0; ash.classList.remove('flick'); void ash.getBBox(); ash.classList.add('flick');
+        setTimeout(function(){ ash.classList.remove('flick'); },2600); } }); })();
+  (function(){ var D=document.getElementById('cd-d'); if(!D) return; var H=document.getElementById('cd-h'), M=document.getElementById('cd-m');
+    var target=new Date(2027,0,1,9,0,0);
+    function tickCD(){ var s=Math.max(0,(target-new Date())/1000); D.textContent=Math.floor(s/86400); H.textContent=Math.floor(s%86400/3600); M.textContent=Math.floor(s%3600/60); }
+    tickCD(); setInterval(tickCD,30000); })();
+
   // Hide the "coming soon" note in year sections that have pieces
   document.querySelectorAll('details.year').forEach(function(d){
     if(d.querySelector('.piece')) d.querySelector('.empty-note').hidden=true;
@@ -394,7 +533,7 @@
       btn.disabled=true; st.style.color='var(--ink)'; st.textContent='Sending…';
       fetch(FORMSPREE,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
         .then(function(r){
-          if(r.ok){ f.reset(); st.textContent=f.dataset.done; return; }
+          if(r.ok){ f.reset(); st.textContent=f.dataset.done; var wo=f.closest('.workorder'); if(wo) wo.classList.add('stamped'); return; }
           return r.json().catch(function(){return {};}).then(function(d){
             st.style.color='var(--red)';
             st.textContent=(d.errors&&d.errors.length)?d.errors.map(function(x){return x.message;}).join(', '):'Something went wrong. Please try again.';
@@ -410,9 +549,17 @@
     if(lit) return; lit=true;
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var b=document.body; b.classList.add('pre-ignite');
+    var inf=document.getElementById('inferno');
+    if(inf){ var em=inf.querySelector('.embers');
+      for(var i=0;i<34;i++){ var s=document.createElement('span'); s.className='ember'; var sz=2+Math.random()*5;
+        s.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;--t:'+(1.6+Math.random()*1.4)+'s;--d:'+(.25+Math.random()*1.6)+'s;--x:'+((Math.random()-.5)*160)+'px';
+        em.appendChild(s); }
+      b.classList.add('inferno-on');
+      var done=function(){ b.classList.remove('inferno-on'); };
+      setTimeout(done,3300); inf.addEventListener('click',done); }
     var go=function(){ if(b.classList.contains('ignite')) return;
       b.classList.remove('pre-ignite'); b.classList.add('ignite');
-      setTimeout(function(){ b.classList.remove('ignite'); },3600); };
+      setTimeout(function(){ b.classList.remove('ignite'); },4600); };
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); setTimeout(go,1500); } else go();
   }
 

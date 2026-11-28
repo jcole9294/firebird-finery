@@ -3,8 +3,8 @@
 Handmade jewelry by **Ciarra** (maker). Live at **https://www.firebirdfinery.com**.
 
 ## How it's hosted
-- Plain static site: one `index.html` + `images/`. No framework, no build step.
-- Repo: GitHub `firebird-finery` → auto-deploys on **Vercel** (framework preset "Other", no build command).
+- Plain static site: one `index.html` + `images/`, all inside the `firebird-finery/` folder (Vercel Root Directory = `firebird-finery`). No framework, no build step.
+- Repo: GitHub `jcole9294/firebird-finery` (branch `main`) → auto-deploys on **Vercel** (framework preset "Other", no build command).
 - Domain `firebirdfinery.com` is registered on Vercel and attached to this project.
 - **Workflow:** edit → `git add . && git commit -m "…" && git push` → live in ~1 minute.
 
@@ -17,7 +17,7 @@ Single page; "pages" are `<section class="page">` shown by URL hash: `#home`, `#
   - Tan-yellow flame columns up both sides on screens ≥1240px (`.flames`).
 - **Home:** four outlined pill buttons — Drops, Gallery, Custom Order, About.
 - **Drops:** "First drop coming January 2027" + email "Notify me" form.
-- **Gallery:** four collapsible `<details class="year">` sections (2024 open by default, then 2025, 2026, 2027), each with its own grid of `<figure class="piece">`. Empty years show "Pieces coming soon." (auto-hidden once a piece exists). Each piece = cover `<img class="shot">` + extra photos inside `<div class="more-photos" hidden>`. Script adds ‹ › arrows, swipe, and a "1 / N" counter on the tile itself (no pop-up).
+- **Gallery:** four collapsible `<details class="year">` sections (2027, 2026 (open by default), 2025, 2024), each with its own grid of `<figure class="piece">`. Empty years show "Pieces coming soon." (auto-hidden once a piece exists). Each piece = cover `<img class="shot">` + extra photos inside `<div class="more-photos" hidden>`. Script adds ‹ › arrows, swipe, and a "1 / N" counter on the tile itself (no pop-up).
 - **Custom Order:** form (name, email, piece type, budget $100/$200/$300, idea).
 - **About:** Ciarra's photo, two paragraphs in her own words, Instagram / TikTok / YouTube buttons.
 
@@ -25,6 +25,18 @@ Single page; "pages" are `<section class="page">` shown by URL hash: `#home`, `#
 - Colors: sage green `#ABC29E` (bg), vintage red `#A64A40`, ink `#2E2A24`, cream `#F1E8D2`, smoke off-white `#F4F1EA`, flame tan `#D4B26E`.
 - Fonts (Google Fonts): **Fruktur** for display/headings, **Courier Prime** for body.
 - Style: vintage western/desert, outlined (transparent) buttons and cards, rounded pills.
+
+## Personality layer (Nov 2026 redesign)
+- **Intro inferno:** on first visit to #home a full-screen wall of print-style flames (`#inferno`, `.ft` groups, `body.inferno-on`) roars up with embers, then "Firebird" glows and cools. Flame palette = site palette: ink #2E2A24 outline, red #A64A40 off-register edge, Tuscany #C24B27, Brandy #DD8632, cream-gold #F0D79A core. Tap skips; respects reduced motion.
+- **Ticker** strip across the top (Rye font), **paper grain** over the scene, teal off-register shadow on `.display` headings.
+- **Match-strike buttons:** `.btn`/`.solid` fill red with a tiny flickering flame on hover/tap (`.lit` on touch).
+- **Doodles:** original red line art (firebird, rattlesnake, hand-with-eye) as inline SVG `.doodle`, gently swaying.
+- **Gallery:** each piece is a numbered flash card ("No. 01"…, numbered in page order); years ordered 2027 → 2024, 2026 open by default.
+- **Drops:** "ADMIT ONE" lucky ticket with countdown to Jan 1 2027 (`#cd-d/h/m`).
+- **Custom Order:** lined "work order" card; a red RECEIVED stamp thumps on after a successful Formspree submit.
+- **About:** Ciarra's photo in an oval mirror frame (`img.mirror`).
+- **Easter egg:** tap the cigarette 3× to flick the ash (`#ash`).
+- Fonts: Fruktur (display), Rye (labels/tags), Courier Prime (body).
 
 ## Forms
 Both forms POST via fetch to Formspree `https://formspree.io/f/xwlojpon` (Ajax, JSON accept header), show inline success/error text. Hidden `_subject` fields distinguish "custom order request" vs "drop sign-up".
