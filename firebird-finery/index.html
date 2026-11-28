@@ -113,6 +113,32 @@
   .wild-submit p{line-height:1.6;margin:0 0 12px}
   .wild-submit .wild-tags b{color:#1F6E6C}
   .wild-submit .btn{display:block;width:fit-content;margin:16px auto 4px;padding-left:30px;padding-right:30px;white-space:nowrap}
+  /* About: photo reel in vintage tattoo frames */
+  .reel{margin:44px -20px 0;text-align:center}
+  .reel-kicker{font-family:Rye,serif;color:var(--red);letter-spacing:.12em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+  .reel-track{display:flex;gap:36px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(24px,calc(50% - 150px)) 44px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .reel-track::-webkit-scrollbar{display:none}
+  .reel-slide{flex:0 0 auto;width:min(260px,68vw);margin:0;scroll-snap-align:center;position:relative;transform:rotate(-1.5deg)}
+  .reel-slide:nth-child(even){transform:rotate(1.6deg)}
+  .reel-slide img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  /* frame styles */
+  .f-flash{background:var(--paper);padding:10px;border:2px solid var(--red);box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--red),6px 8px 0 6px rgba(46,42,36,.25)}
+  .f-flash img{border:2px solid var(--ink)}
+  .f-arch{background:var(--paper);padding:10px;border:3px solid var(--ink);border-radius:999px 999px 8px 8px;box-shadow:6px 7px 0 var(--ink)}
+  .f-arch img{border-radius:999px 999px 4px 4px;border:2px solid var(--ink)}
+  .f-oval img{border-radius:50% / 44%;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--red),0 0 0 15px var(--paper),0 0 0 17px var(--red),8px 10px 0 17px rgba(46,42,36,.25)}
+  .f-rope{background:var(--paper);padding:14px;border:3px dashed var(--ink);outline:3px solid var(--paper);box-shadow:0 0 0 6px var(--ink),7px 9px 0 6px rgba(46,42,36,.25)}
+  .f-rope::before,.f-rope::after{content:"\2605";position:absolute;font-size:22px;color:var(--red);text-shadow:0 0 0 var(--ink),1px 1px 0 var(--ink);line-height:1}
+  .f-rope::before{top:-12px;left:-12px}.f-rope::after{bottom:-12px;right:-12px}
+  .f-ribbon{background:var(--paper);padding:10px 10px 30px;border:3px solid var(--ink);box-shadow:6px 7px 0 var(--ink)}
+  .f-ribbon::after{content:"\2605  FIREBIRD  \2605";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--red);color:var(--paper);
+    font-family:Rye,serif;font-size:13px;letter-spacing:.14em;padding:6px 16px;border:3px solid var(--ink);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+  .f-ribbon img{border:2px solid var(--ink)}
+  .f-badge{background:#1F4E4F;padding:12px;border:3px solid var(--ink);border-radius:18px;box-shadow:inset 0 0 0 4px #F0D79A,6px 7px 0 var(--ink)}
+  .f-badge img{border-radius:8px;border:3px solid #F0D79A}
+  .reel-nav{display:flex;justify-content:center;gap:18px;margin-top:-6px}
+  .reel-btn{width:46px;height:46px;border-radius:50%;border:2px solid var(--red);background:var(--paper);color:var(--red);font-size:28px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .reel-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   /* ===== MOCKUP: personality layer ===== */
   .scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
@@ -625,10 +651,14 @@
             <a class="solid" href="https://www.youtube.com/@firebirdcreative" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
-        <img class="about-logo" src="images/firebird-logo.png" alt="Firebird Finery, Phoenix, Arizona">
       </div>
     </div>
-      <div class="doodle-foot" aria-hidden="true"><svg class="doodle df df-s" viewBox="0 -2 60 90" aria-hidden="true" style="stroke:none"><path d="M30 78 V14" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 50 C14 50 14 46 14 30" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 40 C46 40 46 36 46 22" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 78 V14" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 50 C14 50 14 46 14 30" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 40 C46 40 46 36 46 22" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 18 V72 M14 34 V44 M46 26 V34" stroke="#ABC29E" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="8" r="5" fill="#C24B27" stroke="#2E2A24" stroke-width="2"/><path d="M8 80 Q30 76 52 80" stroke="#2E2A24" stroke-width="3" stroke-linecap="round" fill="none"/></svg><svg class="doodle df" viewBox="8 10 44 66" aria-hidden="true" style="stroke:none"><g stroke="#2E2A24" stroke-width="2.5" stroke-linejoin="round"><path d="M30 46 Q30 60 26 72" fill="none" stroke-linecap="round"/><path d="M28 58 q-14 0 -18 -9 q12 -3 18 6 Z" fill="#1F4E4F"/><path d="M29 64 q12 -1 16 -10 q-11 -2 -16 7 Z" fill="#1F4E4F"/><circle cx="30" cy="30" r="16" fill="#C24B27"/><path d="M23 31 a7 7 0 1 1 7 7 a11 11 0 1 1 -12 -12" fill="none"/></g></svg><svg class="doodle df df-s" viewBox="0 0 64 84" aria-hidden="true" style="stroke:none"><path d="M42 80 C24.0 73.8 25.5 49.0 39.0 39.1 C45.6 32.9 39.0 24.2 31.5 18.0 C57.0 21.1 64.5 41.6 57.0 54.0 C61.8 57.7 63.6 67.6 60.0 73.8 C58.5 78.1 49.5 80.0 42 80 Z" fill="#DD8632" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 80 C2.4 72.2 4.2 41.0 20.4 28.5 C28.3 20.7 20.4 9.8 11.4 2.0 C42.0 5.9 51.0 31.6 42.0 47.2 C47.8 51.9 49.9 64.4 45.6 72.2 C43.8 77.7 33.0 80.0 24 80 Z" fill="#C24B27" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 78 C14.4 74.2 15.2 59.0 22.4 52.9 C25.9 49.1 22.4 43.8 18.4 40.0 C32.0 41.9 36.0 54.4 32.0 62.0 C34.6 64.3 35.5 70.4 33.6 74.2 C32.8 76.9 28.0 78.0 24 78 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
+      <div class="reel" aria-label="Photos of Ciarra">
+      <p class="reel-kicker">&#9733; Out in the wild &#9733;</p>
+      <div class="reel-track"><figure class="reel-slide f-flash"><img src="images/ciarra-reel-1.jpg" alt="Ciarra paddleboarding below red canyon walls" loading="lazy" style="object-position:50% 72%"></figure><figure class="reel-slide f-arch"><img src="images/ciarra-reel-2.jpg" alt="Ciarra at her jewelry bench, feet up" loading="lazy" style="object-position:55% 50%"></figure><figure class="reel-slide f-oval"><img src="images/ciarra-reel-3.jpg" alt="Ciarra riding a dirt bike through the desert" loading="lazy" style="object-position:50% 50%"></figure><figure class="reel-slide f-rope"><img src="images/ciarra-reel-4.jpg" alt="Ciarra throwing horns in her turquoise rings" loading="lazy" style="object-position:50% 40%"></figure><figure class="reel-slide f-ribbon"><img src="images/ciarra-reel-5.jpg" alt="Ciarra working at her bench by the window" loading="lazy" style="object-position:72% 50%"></figure><figure class="reel-slide f-badge"><img src="images/ciarra-reel-6.jpg" alt="A family dirt bike day in the driveway" loading="lazy" style="object-position:58% 50%"></figure><figure class="reel-slide f-flash"><img src="images/ciarra-reel-7.jpg" alt="Ciarra looking out over red rock country" loading="lazy" style="object-position:64% 60%"></figure><figure class="reel-slide f-arch"><img src="images/ciarra-reel-8.jpg" alt="Ciarra at the range in the desert" loading="lazy" style="object-position:71% 50%"></figure><figure class="reel-slide f-oval"><img src="images/ciarra-reel-9.jpg" alt="Ciarra paddling on a desert lake" loading="lazy" style="object-position:69% 50%"></figure><figure class="reel-slide f-rope"><img src="images/ciarra-reel-10.jpg" alt="Ciarra hiking the slickrock in a bandana" loading="lazy" style="object-position:64% 50%"></figure></div>
+      <div class="reel-nav"><button type="button" class="reel-btn" data-d="-1" aria-label="Previous photo">&#8249;</button><button type="button" class="reel-btn" data-d="1" aria-label="Next photo">&#8250;</button></div>
+    </div>
+    <div class="doodle-foot" aria-hidden="true"><svg class="doodle df df-s" viewBox="0 -2 60 90" aria-hidden="true" style="stroke:none"><path d="M30 78 V14" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 50 C14 50 14 46 14 30" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 40 C46 40 46 36 46 22" fill="none" stroke="#2E2A24" stroke-width="16" stroke-linecap="round"/><path d="M30 78 V14" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 50 C14 50 14 46 14 30" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 40 C46 40 46 36 46 22" fill="none" stroke="#1F4E4F" stroke-width="10" stroke-linecap="round"/><path d="M30 18 V72 M14 34 V44 M46 26 V34" stroke="#ABC29E" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="8" r="5" fill="#C24B27" stroke="#2E2A24" stroke-width="2"/><path d="M8 80 Q30 76 52 80" stroke="#2E2A24" stroke-width="3" stroke-linecap="round" fill="none"/></svg><svg class="doodle df" viewBox="8 10 44 66" aria-hidden="true" style="stroke:none"><g stroke="#2E2A24" stroke-width="2.5" stroke-linejoin="round"><path d="M30 46 Q30 60 26 72" fill="none" stroke-linecap="round"/><path d="M28 58 q-14 0 -18 -9 q12 -3 18 6 Z" fill="#1F4E4F"/><path d="M29 64 q12 -1 16 -10 q-11 -2 -16 7 Z" fill="#1F4E4F"/><circle cx="30" cy="30" r="16" fill="#C24B27"/><path d="M23 31 a7 7 0 1 1 7 7 a11 11 0 1 1 -12 -12" fill="none"/></g></svg><svg class="doodle df df-s" viewBox="0 0 64 84" aria-hidden="true" style="stroke:none"><path d="M42 80 C24.0 73.8 25.5 49.0 39.0 39.1 C45.6 32.9 39.0 24.2 31.5 18.0 C57.0 21.1 64.5 41.6 57.0 54.0 C61.8 57.7 63.6 67.6 60.0 73.8 C58.5 78.1 49.5 80.0 42 80 Z" fill="#DD8632" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 80 C2.4 72.2 4.2 41.0 20.4 28.5 C28.3 20.7 20.4 9.8 11.4 2.0 C42.0 5.9 51.0 31.6 42.0 47.2 C47.8 51.9 49.9 64.4 45.6 72.2 C43.8 77.7 33.0 80.0 24 80 Z" fill="#C24B27" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 78 C14.4 74.2 15.2 59.0 22.4 52.9 C25.9 49.1 22.4 43.8 18.4 40.0 C32.0 41.9 36.0 54.4 32.0 62.0 C34.6 64.3 35.5 70.4 33.6 74.2 C32.8 76.9 28.0 78.0 24 78 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
   </main>
 </section>
 
@@ -726,6 +756,10 @@
 
   // ticker scrolls for 10 seconds, then rests
   setTimeout(function(){ var t=document.querySelector('.ticker'); if(t) t.classList.add('stopped'); },10000);
+  // About photo reel arrows
+  document.querySelectorAll('.reel').forEach(function(r){ var t=r.querySelector('.reel-track');
+    r.querySelectorAll('.reel-btn').forEach(function(b){ b.addEventListener('click',function(){
+      var s=t.querySelector('.reel-slide'); t.scrollBy({left:(+b.dataset.d)*(s.offsetWidth+36),behavior:'smooth'}); }); }); });
   // Formspree: send both forms to Ciarra's inbox without leaving the page
   var FORMSPREE='https://formspree.io/f/xwlojpon';
   document.querySelectorAll('form.fs').forEach(function(f){
