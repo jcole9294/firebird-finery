@@ -201,6 +201,23 @@
   .d-fire{width:44px;right:6%;top:74%;animation-duration:5.6s;animation-delay:-2s}
   .d-spark{width:46px;left:7%;top:72%;animation-duration:8s;animation-delay:-4s}
   @media (min-width:900px){.d-shoe{width:74px;right:14%;top:20%}.d-cactus{width:60px;left:15%;top:54%}.d-fire{width:58px;right:20%;top:72%}.d-spark{width:56px;left:22%;top:76%}}
+  /* faded, evenly scattered home doodles (some sit behind the buttons) */
+  #home .btns{position:relative;z-index:2}
+  #home .hero > svg.doodle,#home .hero > .d-bird.mark{z-index:1;opacity:.42;filter:saturate(.75) !important;mix-blend-mode:multiply}
+  #home .d-bird.mark.tattoo{left:4% !important;top:21% !important;width:120px}
+  #home .d-shoe{right:7% !important;left:auto !important;top:24% !important;width:50px}
+  #home .d-cactus{left:12% !important;top:41% !important;width:42px}
+  #home .d-snake{right:12% !important;left:auto !important;top:49% !important;width:38px}
+  #home .d-spark{left:9% !important;top:64% !important;width:42px}
+  #home .d-fire{right:13% !important;left:auto !important;top:71% !important;width:40px}
+  @media (min-width:900px){
+    #home .d-bird.mark.tattoo{left:17% !important;top:20% !important;width:150px}
+    #home .d-shoe{right:20% !important;top:17% !important;width:66px}
+    #home .d-cactus{left:40.5% !important;top:41% !important;width:56px}
+    #home .d-snake{right:40.5% !important;top:54% !important;width:42px}
+    #home .d-spark{left:25% !important;top:70% !important;width:54px}
+    #home .d-fire{right:24% !important;top:66% !important;width:54px}
+  }
   .title{transition:opacity .4s}
   body:not(.on-home) .title{opacity:0}
 
