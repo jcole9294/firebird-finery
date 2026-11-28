@@ -68,3 +68,7 @@ Current pieces:
 - Payments before the January 2027 drop: Stripe or Square payment links → "Buy" buttons on Drops.
 - Optional: short video clips in gallery slideshows (separate .mp4 files) or YouTube embeds.
 - Keep everything simple — the owners edit from a phone and prefer minimal tooling.
+
+## Style: tattoo flash (Nov 2026)
+Unifying style is western / American-traditional flash with a feminine touch: ink outlines (#2E2A24), flat fills.
+Lipstick-print cigarette, inked single-color side flame chain, ribbon banner with desert roses on the ground band, inked snake + hand doodles. Smoke stays the one soft element.
