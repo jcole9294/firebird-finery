@@ -74,3 +74,6 @@ Unifying style is western / American-traditional flash with a feminine touch: in
 Lipstick-print cigarette, inked single-color side flame chain, ribbon banner with desert roses on the ground band, inked snake + hand doodles. Smoke stays the one soft element.
 
 Side flame columns removed (Nov 2026). Home doodles: sunbird tattoo (Ciarra's), snake, horseshoe, saguaro, flame pair, sparkles. Home has a "Fresh off the bench" photo grid below the hero.
+
+## Gallery flip cards
+Tapping a gallery card flips it to an inked Arizona map with a red star on the town. In the script: TOWNS = {name: [lat, lon]} (new pieces need an entry or they will not flip) and FACTS = {name: "fact"} (shown in teal; blank shows "Town fact coming soon"). Keep facts under ~140 characters.

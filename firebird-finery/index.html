@@ -79,6 +79,23 @@
   body.inferno-on .heat{animation:heat2 4.2s ease-out forwards}
   @keyframes heat2{0%{opacity:0}30%{opacity:.5}70%{opacity:.3}100%{opacity:0}}
   body.ignite .fire-text,body.ignite .title{animation-delay:.4s !important}
+  /* gallery cards flip to a map of Arizona */
+  .flip{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1)}
+  .piece.flipped .flip{transform:rotateY(180deg)}
+  .flip .front,.flip .back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .flip .back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 8px;text-align:center}
+  .piece{cursor:pointer;perspective:1400px}
+  .flip-hint{position:absolute;top:8px;right:8px;z-index:2;background:rgba(241,232,210,.92);color:var(--ink);border:2px solid var(--ink);border-radius:999px;font-family:Rye,serif;font-size:11px;letter-spacing:.06em;padding:3px 9px;pointer-events:none}
+  .az{width:min(66%,240px);height:auto;overflow:visible}
+  .az .town-star{transform-box:fill-box;transform-origin:center;animation:starpop .5s .5s both}
+  .piece:not(.flipped) .az .town-star{animation:none;opacity:0}
+  @keyframes starpop{0%{opacity:0;transform:scale(.2) rotate(-40deg)}70%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+  .back .b-town{font-family:Rye,serif;color:var(--red);font-size:22px;line-height:1.1}
+  .back .b-coord{font-size:11px;letter-spacing:.12em;color:rgba(46,42,36,.7)}
+  .back .b-fact{color:#1F6E6C;font-size:13.5px;line-height:1.45;max-width:30ch;margin:2px auto 0}
+  .back .b-fact.soon{opacity:.6;font-style:italic}
+  .back .b-back{font-size:11px;letter-spacing:.1em;color:var(--red);margin-top:2px}
+  @media (prefers-reduced-motion:reduce){.flip{transition:none}}
   /* ===== MOCKUP: personality layer ===== */
   .scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
@@ -630,6 +647,49 @@
     tile.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0;
       if(Math.abs(dx)>40) go(dx<0?1:-1); x0=null; });
     draw();
+  });
+
+
+  // Gallery: tap a card to flip it over to a map of Arizona with the town starred.
+  // Town facts: add them to FACTS below (key = piece name exactly as shown on the card).
+  var TOWNS={"Chloride":[35.414,-114.198],"Wickenburg":[33.968,-112.730],"Jerome":[34.749,-112.114],"Oatman":[35.026,-114.384],
+    "Prescott":[34.540,-112.469],"Vulture":[33.817,-112.832],"Page":[36.915,-111.456],"Parker":[34.150,-114.289],"Winslow":[35.024,-110.697],
+    "Crown King":[34.206,-112.338],"Lowell":[31.428,-109.892],"Goldfield":[33.457,-111.491],"Flagstaff":[35.198,-111.651],"Tombstone":[31.713,-110.068],
+    "Bisbee":[31.448,-109.928],"Cleator":[34.271,-112.255],"Two Guns":[35.118,-111.096],"Ruby":[31.462,-111.239]};
+  var FACTS={};
+  var AZ=[[-109.045,37],[-109.045,31.33],[-111.07,31.33],[-114.81,32.49],[-114.72,32.72],[-114.47,32.84],[-114.53,33.03],[-114.7,33.42],[-114.72,33.7],
+    [-114.5,33.98],[-114.42,34.27],[-114.13,34.31],[-114.43,34.6],[-114.63,34.87],[-114.57,35.17],[-114.68,35.5],[-114.7,35.9],[-114.74,36.1],
+    [-114.37,36.14],[-114.05,36.19],[-114.05,37]];
+  function pj(lon,lat){ return [((lon+114.9)*0.83*40+8).toFixed(1),((37.08-lat)*40+8).toFixed(1)]; }
+  var azPath='M'+AZ.map(function(c){return pj(c[0],c[1]).join(' ');}).join(' L')+' Z';
+  function star(x,y,r){ var pts=[]; for(var k=0;k<10;k++){ var a=Math.PI/5*k-Math.PI/2, rr=k%2?r*.45:r; pts.push((+x+rr*Math.cos(a)).toFixed(1)+','+(+y+rr*Math.sin(a)).toFixed(1)); } return pts.join(' '); }
+  var phx=pj(-112.074,33.448);
+  document.querySelectorAll('.piece').forEach(function(fig){
+    var nameEl=fig.querySelector('.piece-name'); if(!nameEl) return;
+    var name=nameEl.textContent.trim(), t=TOWNS[name]; if(!t) return;
+    var flip=document.createElement('div'); flip.className='flip';
+    var front=document.createElement('div'); front.className='front';
+    while(fig.firstChild) front.appendChild(fig.firstChild);
+    flip.appendChild(front); fig.appendChild(flip);
+    var hint=document.createElement('span'); hint.className='flip-hint'; hint.textContent='\u21BB map'; front.querySelector('.open-slides').appendChild(hint);
+    var p=pj(t[1],t[0]), fact=FACTS[name];
+    var back=document.createElement('div'); back.className='back'; back.setAttribute('aria-hidden','true');
+    back.innerHTML='<svg class="az" viewBox="0 0 208 248" aria-hidden="true">'+
+      '<path d="'+azPath+'" transform="translate(4 5)" fill="#2E2A24" opacity=".22"/>'+
+      '<path d="'+azPath+'" fill="#F0D79A" stroke="#2E2A24" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="'+azPath+'" fill="none" stroke="#2E2A24" stroke-width="1" stroke-dasharray="2 5" opacity=".35" transform="translate(104 124) scale(.9) translate(-104 -124)"/>'+
+      '<circle cx="'+phx[0]+'" cy="'+phx[1]+'" r="3" fill="#2E2A24"/><text x="'+(+phx[0]+6)+'" y="'+(+phx[1]+4)+'" font-family="Courier Prime,monospace" font-size="10" fill="#2E2A24" opacity=".75">PHX</text>'+
+      '<g class="town-star"><polygon points="'+star(p[0],p[1],11)+'" fill="#A64A40" stroke="#2E2A24" stroke-width="2" stroke-linejoin="round"/></g>'+
+      '</svg>'+
+      '<div class="b-town">'+name+'</div>'+
+      '<div class="b-coord">'+Math.abs(t[0]).toFixed(2)+'\u00B0 N \u00B7 '+Math.abs(t[1]).toFixed(2)+'\u00B0 W</div>'+
+      '<p class="b-fact'+(fact?'':' soon')+'">'+(fact||'Town fact coming soon')+'</p>'+
+      '<div class="b-back">\u21BB tap to flip back</div>';
+    flip.appendChild(back);
+    fig.addEventListener('click',function(e){
+      if(e.target.closest('.tile-nav')) return;
+      var on=fig.classList.toggle('flipped'); back.setAttribute('aria-hidden',on?'false':'true');
+    });
   });
 
   // Formspree: send both forms to Ciarra's inbox without leaving the page
