@@ -14,7 +14,7 @@ Single page; "pages" are `<section class="page">` shown by URL hash: `#home`, `#
 - **Fixed background scene** (`.scene`): sage-green sky, red ground strip, cream cigarette, off-white smoke curling up to the word "Firebird". Content scrolls over it with transparent cards.
   - Smoke is animated with CSS (`.sway`, `.flow`, `.haze`); respects `prefers-reduced-motion`.
   - Intro: on first visit to #home, "Firebird" bursts into flames (`.fire-intro`, `body.ignite`) then cools to off-white. Runs once per page load.
-  - Tan-yellow flame columns up both sides on screens ≥1240px (`.flames`).
+  - Print-style flame columns up both sides on screens ≥1240px (`.flames`, `.sf` groups): same 5-layer palette as the intro, each flame flickering on its own timing, soft ember glow.
 - **Home:** four outlined pill buttons — Drops, Gallery, Custom Order, About.
 - **Drops:** "First drop coming January 2027" + email "Notify me" form.
 - **Gallery:** four collapsible `<details class="year">` sections (2027, 2026 (open by default), 2025, 2024), each with its own grid of `<figure class="piece">`. Empty years show "Pieces coming soon." (auto-hidden once a piece exists). Each piece = cover `<img class="shot">` + extra photos inside `<div class="more-photos" hidden>`. Script adds ‹ › arrows, swipe, and a "1 / N" counter on the tile itself (no pop-up).
