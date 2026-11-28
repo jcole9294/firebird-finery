@@ -174,6 +174,27 @@
   .flash-banner{width:min(380px,92vw);height:auto;overflow:visible}
   .cig{filter:drop-shadow(0 3px 0 rgba(46,42,36,.18))}
   .d-bird.mark.tattoo{width:150px;filter:none}
+  /* home: hero + bench strip */
+  #home.active{display:block !important}
+  #home .hero{position:relative;min-height:calc(100vh - 34px);min-height:calc(100svh - 34px);display:flex;flex-direction:column;align-items:center}
+  #home .btns{margin-top:27vh;margin-top:27svh;gap:18px}
+  .d-bird.mark.tattoo{top:19% !important}
+  .bench{position:relative;z-index:3;pointer-events:auto;background:var(--paper);border-top:4px solid var(--ink);box-shadow:0 -10px 0 var(--red),0 -14px 0 var(--ink);
+    padding:56px 20px 72px;text-align:center}
+  .bench::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
+    background-image:radial-gradient(rgba(46,42,36,.25) 1px,transparent 1.2px);background-size:5px 5px}
+  .bench-kicker{font-family:Rye,serif;color:var(--red);letter-spacing:.12em;font-size:13px;margin:0 0 8px;text-transform:uppercase}
+  .bench-title{font-family:Fruktur,serif;color:var(--ink);font-weight:400;font-size:clamp(30px,7vw,46px);margin:0 0 34px}
+  .bench-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 18px;max-width:1000px;margin:0 auto 40px}
+  @media (min-width:800px){.bench-grid{grid-template-columns:repeat(4,1fr);gap:30px 26px}}
+  .bench-card{display:block;background:#fff;padding:8px 8px 10px;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);text-decoration:none;
+    transform:rotate(-1.6deg);transition:transform .25s}
+  .bench-card:nth-child(even){transform:rotate(1.8deg)}
+  .bench-card:nth-child(3n){transform:rotate(-.6deg)}
+  .bench-card:hover{transform:rotate(0) translateY(-4px)}
+  .bench-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .bench-card span{display:block;font-family:Rye,serif;color:var(--red);font-size:15px;margin-top:8px}
+  .bench-more{display:inline-block;width:auto !important;padding-left:36px !important;padding-right:36px !important;white-space:nowrap;font-size:clamp(20px,5.4vw,28px) !important}
   .title{transition:opacity .4s}
   body:not(.on-home) .title{opacity:0}
 
@@ -362,6 +383,8 @@
 <!-- HOME -->
 <section id="home" class="page">
   <h1 class="sr">Firebird Finery</h1>
+  <div class="hero">
+
   <svg class="d-bird mark tattoo" viewBox="0 0 160 70" aria-hidden="true"><g fill="none" stroke="#2E2A24" stroke-width="2.4" stroke-linecap="round"><path d="M75 34 A5 5 0 0 0 85 34"/><path d="M69 34 A11 11 0 0 0 91 34"/><path d="M63 34 A17 17 0 0 0 97 34"/><path d="M61 34 H99"/><path d="M99.1 45.0 L106.0 49.0"/><path d="M94.1 50.9 L97.4 54.7"/><path d="M87.5 54.7 L90.3 62.2"/><path d="M80.0 56.0 L80.0 61.0"/><path d="M72.5 54.7 L69.7 62.2"/><path d="M65.9 50.9 L62.6 54.7"/><path d="M60.9 45.0 L54.0 49.0"/><path d="M103.0 40.0 L119.0 37.76" stroke-width="3.4"/><path d="M104.5 35.2 L128.5 31.64" stroke-width="3.4"/><path d="M106.0 30.4 L138.0 25.52" stroke-width="3.4"/><path d="M107.5 25.6 L147.5 19.4" stroke-width="3.4"/><path d="M109.0 20.8 L159.0 13.0" stroke-width="3.4"/><path d="M57.0 40.0 L41.0 37.76" stroke-width="3.4"/><path d="M55.5 35.2 L31.5 31.64" stroke-width="3.4"/><path d="M54.0 30.4 L22.0 25.52" stroke-width="3.4"/><path d="M52.5 25.6 L12.5 19.4" stroke-width="3.4"/><path d="M51.0 20.8 L1.0 13.0" stroke-width="3.4"/></g><path d="M80 19 l4.5 7 h-9 Z" fill="#2E2A24"/><circle cx="71" cy="26" r="2.4" fill="#2E2A24"/><circle cx="89" cy="26" r="2.4" fill="#2E2A24"/></svg>
   <svg class="doodle d-snake" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#2E2A24;stroke-width:9"/><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#C24B27;stroke-width:4.5"/><ellipse cx="30" cy="5" rx="7" ry="6" style="fill:#C24B27;stroke:#2E2A24;stroke-width:2.5"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8" style="stroke:#2E2A24;stroke-width:3"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3" style="stroke:#F0D79A;stroke-width:2"/></svg>
   <nav class="btns" aria-label="Main">
@@ -381,6 +404,13 @@
       <g stroke="#2E2A24" stroke-width="2.5" stroke-linejoin="round"><path d="M10 62 q-12 2 -18 -6 q10 -6 18 2 Z" fill="#1F4E4F"/><path d="M38 62 q12 2 18 -6 q-10 -6 -18 2 Z" fill="#1F4E4F"/><circle cx="24" cy="56" r="14" fill="#C24B27"/><path d="M18 57 a6 6 0 1 1 6 6 a9.5 9.5 0 1 1 -10 -10" fill="none"/></g><g stroke="#2E2A24" stroke-width="2.5" stroke-linejoin="round"><path d="M362 62 q-12 2 -18 -6 q10 -6 18 2 Z" fill="#1F4E4F"/><path d="M390 62 q12 2 18 -6 q-10 -6 -18 2 Z" fill="#1F4E4F"/><circle cx="376" cy="56" r="14" fill="#C24B27"/><path d="M370 57 a6 6 0 1 1 6 6 a9.5 9.5 0 1 1 -10 -10" fill="none"/></g>
       <text x="200" y="88" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="10.5" letter-spacing="2.6" fill="#F1E8D2">HANDMADE JEWELRY · PHOENIX, AZ</text>
     </svg></div>
+  </div>
+  <div class="bench">
+    <p class="bench-kicker">★ Fresh off the bench ★</p>
+    <h2 class="bench-title">Made by hand in Phoenix</h2>
+    <div class="bench-grid"><a class="bench-card" href="#gallery"><img src="images/cleator-2.jpg" alt="Cleator by Firebird Finery" loading="lazy"><span>Cleator</span></a><a class="bench-card" href="#gallery"><img src="images/goldfield-2.jpg" alt="Goldfield by Firebird Finery" loading="lazy"><span>Goldfield</span></a><a class="bench-card" href="#gallery"><img src="images/oatman-2.jpg" alt="Oatman by Firebird Finery" loading="lazy"><span>Oatman</span></a><a class="bench-card" href="#gallery"><img src="images/ruby-2.jpg" alt="Ruby by Firebird Finery" loading="lazy"><span>Ruby</span></a><a class="bench-card" href="#gallery"><img src="images/tombstone-2.jpg" alt="Tombstone by Firebird Finery" loading="lazy"><span>Tombstone</span></a><a class="bench-card" href="#gallery"><img src="images/two-guns-1.jpg" alt="Two Guns by Firebird Finery" loading="lazy"><span>Two Guns</span></a><a class="bench-card" href="#gallery"><img src="images/prescott-1.jpg" alt="Prescott by Firebird Finery" loading="lazy"><span>Prescott</span></a><a class="bench-card" href="#gallery"><img src="images/winslow-4.jpg" alt="Winslow by Firebird Finery" loading="lazy"><span>Winslow</span></a></div>
+    <a class="btn bench-more" href="#gallery">See the whole gallery</a>
+  </div>
 </section>
 
 <!-- DROPS -->
