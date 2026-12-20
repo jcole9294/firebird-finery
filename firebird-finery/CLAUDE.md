@@ -77,3 +77,6 @@ Side flame columns removed (Nov 2026). Home doodles: sunbird tattoo (Ciarra's), 
 
 ## Gallery flip cards
 Tapping a gallery card flips it to an inked Arizona map with a red star on the town. In the script: TOWNS = {name: [lat, lon]} (new pieces need an entry or they will not flip) and FACTS = {name: "fact"} (shown in teal; blank shows "Town fact coming soon"). Keep facts under ~140 characters.
+
+## Background art (Dec 2026)
+Ciarra's own artwork (hand + cigarette, smoke spelling Firebird, side flames) is the site background: images/art-wide.jpg (landscape) and images/art-tall.jpg (portrait, smoke trail stretched, flames tiled). Full strength on Home, 30% on other pages. The drawn smoke SVG, title, cigarette, red band and ribbon banner are hidden (display:none) but still in the HTML.
