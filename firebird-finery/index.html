@@ -158,14 +158,19 @@
   }
   /* smoke rises from the cigarette, then Firebird is written in smoke; then a slow sultry drift */
   .a-smoke,.a-title{filter:url(#smokewarp)}
-  .a-smoke{-webkit-mask-image:linear-gradient(to top,#000 0,#000 44%,transparent 56%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 44%,transparent 56%,transparent 100%);
+  .a-smoke{-webkit-mask-image:linear-gradient(to top,#000 0,#000 36%,rgba(0,0,0,.45) 48%,transparent 62%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 36%,rgba(0,0,0,.45) 48%,transparent 62%,transparent 100%);
     -webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-    -webkit-mask-position:0 100%;mask-position:0 100%;animation:smokeRise 4s cubic-bezier(.4,0,.6,1) .3s both, smokeBreathe 9s ease-in-out 4.5s infinite}
-  .a-title{-webkit-mask-image:radial-gradient(ellipse at 44% 100%,#000 0,#000 38%,transparent 62%);mask-image:radial-gradient(ellipse at 44% 100%,#000 0,#000 38%,transparent 62%);
+    -webkit-mask-position:0 100%;mask-position:0 100%;animation:smokeRise 4.4s cubic-bezier(.37,0,.63,1) .2s both, smokeBreathe 9s ease-in-out 4.5s infinite}
+  .a-title{-webkit-mask-image:radial-gradient(ellipse at 44% 100%,#000 0,#000 30%,rgba(0,0,0,.5) 46%,transparent 66%);mask-image:radial-gradient(ellipse at 44% 100%,#000 0,#000 30%,rgba(0,0,0,.5) 46%,transparent 66%);
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:44% 100%;mask-position:44% 100%;
-    -webkit-mask-size:300% 300%;mask-size:300% 300%;animation:titleWrite 5s cubic-bezier(.5,.15,.5,.95) 3.5s both, titleDrift 14s ease-in-out 8.6s infinite}
-  @keyframes smokeRise{from{-webkit-mask-position:0 0;mask-position:0 0;opacity:.55}to{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:1}}
-  @keyframes titleWrite{from{-webkit-mask-size:4% 8%;mask-size:4% 8%;opacity:.35}35%{opacity:.85}to{-webkit-mask-size:300% 300%;mask-size:300% 300%;opacity:1}}
+    -webkit-mask-size:300% 300%;mask-size:300% 300%;animation:titleWrite 5.4s cubic-bezier(.4,.1,.4,1) 2.7s both, titleDrift 16s ease-in-out 8.1s infinite}
+  @keyframes smokeRise{from{-webkit-mask-position:0 0;mask-position:0 0;opacity:.35}60%{opacity:.85}to{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:1}}
+  @keyframes titleWrite{from{-webkit-mask-size:8% 14%;mask-size:8% 14%;opacity:.15}25%{opacity:.7}to{-webkit-mask-size:300% 300%;mask-size:300% 300%;opacity:1}}
+  /* letters condense out of a soft blur and settle upward as they bloom */
+  .a-title-wrap{position:absolute;inset:0;animation:titleCondense 5.4s cubic-bezier(.3,.2,.3,1) 2.7s both}
+  @keyframes titleCondense{from{filter:blur(5px);transform:translateY(12px)}80%{filter:blur(.4px)}to{filter:none;transform:none}}
+  body:not(.on-home) .a-title-wrap{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.a-title-wrap{animation:none !important}}
   @keyframes smokeBreathe{0%,100%{opacity:1}50%{opacity:.82}}
   @keyframes titleDrift{0%,100%{transform:translate(0,0)}33%{transform:translate(4px,-3px)}66%{transform:translate(-3px,2px)}}
   body:not(.on-home) .a-smoke,body:not(.on-home) .a-title{filter:none;animation-play-state:paused}
@@ -407,7 +412,7 @@
       <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
     </filter></svg>
     <img class="a-smoke" src="images/art-smoke.jpg" alt="">
-    <img class="a-title" src="images/art-title.jpg" alt="">
+    <div class="a-title-wrap"><img class="a-title" src="images/art-title.jpg" alt=""></div>
     <img class="a-hand" src="images/art-hand.jpg" alt="">
   </div>
   <div class="band"></div>
