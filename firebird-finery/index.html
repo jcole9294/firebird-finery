@@ -141,11 +141,21 @@
   .reel-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   /* Ciarra's artwork as the site background (replaces drawn smoke, title, cigarette, band) */
   .scene{background:#96C4A0 !important}
-  .scene .art{position:absolute;inset:0;background:#96C4A0 url(images/art-wide.jpg) center/cover no-repeat;transition:opacity .6s}
-  @media (orientation:portrait){.scene .art{background-image:url(images/art-tall.jpg)}}
+  /* art in layers: title pinned top, hand pinned bottom, smoke stretches between, flames down the edges */
+  .scene .art{position:absolute;inset:0;background-color:#96C4A0;background-repeat:no-repeat;transition:opacity .6s;
+    --t:calc(34px + 4vw); --th:27.97vw; --hh:34vw;
+    background-image:url(images/art-flame-l.jpg),url(images/art-flame-r.jpg),url(images/art-title.jpg),url(images/art-smoke.jpg),url(images/art-hand.jpg);
+    background-repeat:repeat-y,repeat-y,no-repeat,no-repeat,no-repeat;
+    background-size:9vw auto,9vw auto,82vw auto,82vw calc(100% - var(--t) - var(--th) - var(--hh) + 2px),40vw auto;
+    background-position:left top,right top,9vw var(--t),9vw calc(var(--t) + var(--th) - 1px),25.4vw bottom}
+  @media (orientation:landscape){
+    .scene .art{--t:calc(34px + 3vh); --th:26vh; --hh:27vh;
+      background-size:auto 100vh,auto 100vh,auto var(--th),76.2vh calc(100% - var(--t) - var(--th) - var(--hh) + 2px),auto var(--hh);
+      background-position:left top,right top,center var(--t),calc(50vw - 38.1vh) calc(var(--t) + var(--th) - 1px),calc(50vw - 19.07vh) bottom}
+  }
   .scene .band,.scene .smoke,.scene .cig,.scene .tag{display:none !important}
   body:not(.on-home) .scene .art{opacity:.3}
-  @media (orientation:landscape){#home .btns{margin-top:37vh;margin-top:37svh;gap:14px}}
+  @media (orientation:landscape){#home .btns{margin-top:calc(56px + 29vh);gap:12px}}
   #home .tag{display:none !important}
   /* ===== MOCKUP: personality layer ===== */
   .scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:multiply;
@@ -471,9 +481,6 @@
 <section id="home" class="page">
   <h1 class="sr">Firebird Finery</h1>
   <div class="hero">
-  <svg class="doodle d-shoe" viewBox="-6 -4 72 72" aria-hidden="true" style="stroke:none"><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#2E2A24" stroke-width="17" stroke-linecap="round"/><path d="M14 12 C2 32 8 56 30 58 C52 56 58 32 46 12" fill="none" stroke="#D8D2C4" stroke-width="10.5" stroke-linecap="round"/><path d="M12 22 C8 36 12 50 26 54" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="11" cy="24" r="1.8" fill="#2E2A24"/><circle cx="10" cy="38" r="1.8" fill="#2E2A24"/><circle cx="16" cy="50" r="1.8" fill="#2E2A24"/><circle cx="44" cy="50" r="1.8" fill="#2E2A24"/><circle cx="50" cy="38" r="1.8" fill="#2E2A24"/><circle cx="49" cy="24" r="1.8" fill="#2E2A24"/><path d="M30 9 Q31.62 16.38 39 18 Q31.62 19.62 30 27 Q28.38 19.62 21 18 Q28.38 16.38 30 9 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M58 -5 Q58.9 -0.8999999999999999 63 0 Q58.9 0.8999999999999999 58 5 Q57.1 0.8999999999999999 53 0 Q57.1 -0.8999999999999999 58 -5 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg>
-  <svg class="doodle d-spark2" viewBox="0 0 60 50" aria-hidden="true" style="stroke:none"><path d="M14 6 Q15.8 14.2 24 16 Q15.8 17.8 14 26 Q12.2 17.8 4 16 Q12.2 14.2 14 6 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M42 23 Q43.26 28.74 49 30 Q43.26 31.26 42 37 Q40.74 31.26 35 30 Q40.74 28.74 42 23 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/><path d="M22 37 Q22.9 41.1 27 42 Q22.9 42.9 22 47 Q21.1 42.9 17 42 Q21.1 41.1 22 37 Z" fill="#F0D79A" stroke="#2E2A24" stroke-width="2"/></svg>
-  <svg class="doodle d-snake" viewBox="-4 -10 68 156" aria-hidden="true"><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#2E2A24;stroke-width:9"/><path d="M30 10 C 8 20, 52 40, 30 56 S 8 86, 30 101 S 52 126, 30 134" style="stroke:#C24B27;stroke-width:4.5"/><ellipse cx="30" cy="5" rx="7" ry="6" style="fill:#C24B27;stroke:#2E2A24;stroke-width:2.5"/><path d="M30 -1 L27 -8 M30 -1 L33 -8"/><path d="M26 136 h8 M25 140 h10 M26 144 h8" style="stroke:#2E2A24;stroke-width:3"/><path d="M22 30 l4 3 M38 46 l-4 3 M22 76 l4 3 M38 92 l-4 3 M22 116 l4 3" style="stroke:#F0D79A;stroke-width:2"/></svg>
   <nav class="btns" aria-label="Main">
     <a class="btn" href="#drops">Drops</a>
     <a class="btn" href="#gallery">Gallery</a>
