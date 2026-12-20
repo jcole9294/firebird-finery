@@ -144,15 +144,32 @@
   /* art in layers: title pinned top, hand pinned bottom, smoke stretches between, flames down the edges */
   .scene .art{position:absolute;inset:0;background-color:#96C4A0;background-repeat:no-repeat;transition:opacity .6s;
     --t:calc(34px + 4vw); --th:27.97vw; --hh:34vw;
-    background-image:url(images/art-flame-l-tile.jpg),url(images/art-flame-r-tile.jpg),url(images/art-title.jpg),url(images/art-smoke.jpg),url(images/art-hand.jpg);
-    background-repeat:repeat-y,repeat-y,no-repeat,no-repeat,no-repeat;
-    background-size:9vw auto,9vw auto,82vw auto,82vw calc(100% - var(--t) - var(--th) - var(--hh) + 2px),40vw auto;
-    background-position:left top,right top,9vw var(--t),9vw calc(var(--t) + var(--th) - 1px),25.4vw bottom}
+    background-image:url(images/art-flame-l-tile.jpg),url(images/art-flame-r-tile.jpg);
+    background-repeat:repeat-y,repeat-y;background-size:9vw auto,9vw auto;background-position:left top,right top}
+  .scene .art img{position:absolute;display:block;max-width:none}
+  .a-title{left:9vw;top:var(--t);width:82vw;height:var(--th)}
+  .a-smoke{left:9vw;top:calc(var(--t) + var(--th) - 1px);width:82vw;height:calc(100% - var(--t) - var(--th) - var(--hh) + 2px)}
+  .a-hand{left:25.4vw;bottom:0;width:40vw;height:var(--hh)}
   @media (orientation:landscape){
-    .scene .art{--t:calc(34px + 3vh); --th:26vh; --hh:27vh;
-      background-size:auto 100vh,auto 100vh,auto var(--th),76.2vh calc(100% - var(--t) - var(--th) - var(--hh) + 2px),auto var(--hh);
-      background-position:left top,right top,center var(--t),calc(50vw - 38.1vh) calc(var(--t) + var(--th) - 1px),calc(50vw - 19.07vh) bottom}
+    .scene .art{--t:calc(34px + 3vh); --th:26vh; --hh:27vh;background-size:auto 100vh,auto 100vh}
+    .a-title{left:calc(50vw - 38.1vh);width:76.2vh}
+    .a-smoke{left:calc(50vw - 38.1vh);width:76.2vh}
+    .a-hand{left:calc(50vw - 19.07vh);width:31.8vh}
   }
+  /* smoke rises from the cigarette, then Firebird is written in smoke; then a slow sultry drift */
+  .a-smoke,.a-title{filter:url(#smokewarp)}
+  .a-smoke{-webkit-mask-image:linear-gradient(to top,#000 0,#000 44%,transparent 56%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 44%,transparent 56%,transparent 100%);
+    -webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:0 100%;mask-position:0 100%;animation:smokeRise 4.2s cubic-bezier(.45,.05,.35,1) .3s both, smokeBreathe 9s ease-in-out 4.5s infinite}
+  .a-title{-webkit-mask-image:linear-gradient(to right,#000 0,#000 42%,transparent 58%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 42%,transparent 58%,transparent 100%);
+    -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:0 0;mask-position:0 0;animation:titleWrite 4.4s cubic-bezier(.4,.1,.3,1) 3.2s both, titleDrift 14s ease-in-out 7.6s infinite}
+  @keyframes smokeRise{from{-webkit-mask-position:0 0;mask-position:0 0;opacity:.5}to{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:1}}
+  @keyframes titleWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:.2;transform:translateY(10px)}to{-webkit-mask-position:0 0;mask-position:0 0;opacity:1;transform:none}}
+  @keyframes smokeBreathe{0%,100%{opacity:1}50%{opacity:.82}}
+  @keyframes titleDrift{0%,100%{transform:translate(0,0)}33%{transform:translate(4px,-3px)}66%{transform:translate(-3px,2px)}}
+  body:not(.on-home) .a-smoke,body:not(.on-home) .a-title{filter:none;animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.a-smoke,.a-title{animation:none !important;filter:none;-webkit-mask-image:none;mask-image:none}}
   .scene .band,.scene .smoke,.scene .cig,.scene .tag{display:none !important}
   body:not(.on-home) .scene .art{opacity:.3}
   @media (orientation:landscape){#home .btns{margin-top:calc(56px + 29vh);gap:12px}}
@@ -382,7 +399,17 @@
 
 <!-- Fixed background: navy sky, red ground, cigarette, tall smoke, "Firebird" -->
 <div class="scene" aria-hidden="true">
-  <div class="art"></div>
+  <div class="art">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="smokewarp" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="26s" values="0.006 0.012;0.009 0.016;0.006 0.012" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></svg>
+    <img class="a-smoke" src="images/art-smoke.jpg" alt="">
+    <img class="a-title" src="images/art-title.jpg" alt="">
+    <img class="a-hand" src="images/art-hand.jpg" alt="">
+  </div>
   <div class="band"></div>
   <!-- Flame columns up the sides (computer screens only) -->
   <svg class="smoke" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMax meet">
